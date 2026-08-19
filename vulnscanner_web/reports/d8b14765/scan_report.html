@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mickey.AI SOC Security Advisory Report - viet.edu.in</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#090d16;color:#e2e8f0;line-height:1.6;padding:24px;}
+.container{max-width:1200px;margin:0 auto;}
+.header{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:28px;margin-bottom:24px;box-shadow:0 10px 25px -5px rgba(0,0,0,0.5);}
+.header h1{color:#38bdf8;font-size:26px;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+.stats{display:flex;gap:16px;margin-top:20px;flex-wrap:wrap;}
+.stat-card{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:14px 20px;min-width:110px;text-align:center;flex:1;}
+.stat-card .num{font-size:24px;font-weight:bold;}
+.stat-card .label{color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;margin-top:4px;}
+.section{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:22px;margin-bottom:24px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.2);}
+.section h2{color:#38bdf8;margin-bottom:16px;font-size:18px;display:flex;align-items:center;gap:8px;}
+.card-finding{background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:18px;margin-bottom:16px;}
+.badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;color:#fff;}
+.badge-prio{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;background:#1e293b;color:#38bdf8;border:1px solid #334155;}
+.chip{display:inline-block;background:#1e293b;border:1px solid #334155;border-radius:6px;padding:4px 10px;margin:3px;font-size:12px;color:#cbd5e1;}
+.advisory-box{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;background:#090d16;border:1px solid #1e293b;border-radius:8px;padding:14px;}
+@media (max-width: 800px) { .advisory-box { grid-template-columns: 1fr; } }
+.adv-col h4{font-size:12px;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.threat-col h4{color:#f87171;}
+.defense-col h4{color:#34d399;}
+.adv-text{font-size:12px;color:#cbd5e1;white-space:pre-line;line-height:1.5;}
+.soc-box{margin-top:10px;background:#1e293b;border-left:3px solid #38bdf8;padding:8px 12px;border-radius:0 6px 6px 0;font-size:11px;color:#94a3b8;}
+table{width:100%;border-collapse:collapse;margin-top:8px;}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #1f2937;font-size:13px;}
+th{color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;background:#0d131f;}
+tr:hover{background:#1e293b;}
+.footer{text-align:center;color:#64748b;font-size:12px;margin-top:40px;padding-top:20px;border-top:1px solid #1e293b;}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>🛡️ Mickey.AI SOC Security Advisory & Penetration Audit Report</h1>
+<p style="color:#94a3b8;font-size:14px;">Target Domain: <strong style="color:#f8fafc;">viet.edu.in</strong> (IP: 216.198.79.1)</p>
+<p style="color:#64748b;font-size:12px;margin-top:2px;">Audit Timestamp: 2026-08-19 22:56:18 | Duration: 13.33s</p>
+<div class="stats">
+<div class="stat-card"><div class="num" style="color:#ef4444;">28</div><div class="label">Critical</div></div>
+<div class="stat-card"><div class="num" style="color:#f97316;">1</div><div class="label">High</div></div>
+<div class="stat-card"><div class="num" style="color:#eab308;">6</div><div class="label">Medium</div></div>
+<div class="stat-card"><div class="num" style="color:#22c55e;">2</div><div class="label">Low</div></div>
+<div class="stat-card"><div class="num" style="color:#06b6d4;">1</div><div class="label">Info</div></div>
+</div>
+</div>
+<div class="section"><h2>🚨 Identified Vulnerabilities & SOC Threat Analysis</h2>
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in?id=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in?q=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in?file=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in?page=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in?name=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in?url=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in?dir=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in?cat=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in?include=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in?path=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in?host=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in?next=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in?redirect=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in?template=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in/index.php?id=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in/index.php?q=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in/index.php?file=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in/index.php?page=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in/index.php?name=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in/index.php?url=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in/index.php?cat=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in/index.php?dir=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in/index.php?include=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in/index.php?host=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in/index.php?path=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in/index.php?next=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in/index.php?redirect=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in/index.php?template=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #f97316;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#f97316;">HIGH</span>
+      <span class="badge-prio" style="border-color:#ea580c;color:#ea580c;margin-left:6px;">P2 - High</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Security Header</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-1021</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Missing CSP header — Cross-Site Scripting (XSS) mitigation absent</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Unrestricted XSS Payload Execution: In the absence of CSP, any injected script executes without restriction.
+• Unauthorized Data Exfiltration: Injected scripts can send sensitive data to arbitrary attacker-controlled remote endpoints.
+• Unauthorized Resource Loading: Malicious stylesheets, iframes, and fonts can be loaded from external rogue domains.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Implement Content-Security-Policy (CSP): Define trusted script and resource sources:
+   - Header: Content-Security-Policy: default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://trustedcdn.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: https:;
+2. Report-Only Mode for Testing: Test CSP rules using Content-Security-Policy-Report-Only with a report-uri endpoint before enforcing.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Implement and tune CSP headers at CDN or reverse proxy layer; configure CSP violation reporting endpoint to monitor attack attempts.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #eab308;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#eab308;">MEDIUM</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Security Header</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A02:2021 – Cryptographic Failures</span>
+      <span class="chip" style="margin:0;">CWE-319</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Missing HSTS header — SSL stripping risk</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Man-in-the-Middle (MitM) SSL Stripping: Attackers on the same network (public Wi-Fi, malicious ISP) can downgrade HTTPS requests to plain HTTP.
+• Credential Sniffing: Intercept cleartext login credentials, session cookies, and sensitive API payloads in transit.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Deploy HSTS Header: Add Strict-Transport-Security with at least 1 year duration and include subdomains:
+   - Nginx: add_header Strict-Transport-Security &quot;max-age=31536000; includeSubDomains; preload&quot; always;
+   - Apache: Header always set Strict-Transport-Security &quot;max-age=31536000; includeSubDomains; preload&quot;
+2. Submit Domain to HSTS Preload List: Submit target to https://hstspreload.org so modern browsers enforce HTTPS automatically.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Configure reverse proxy / CDN edge to enforce HSTS headers across all hostnames; ensure automatic HTTP to HTTPS 301 redirection.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #eab308;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#eab308;">MEDIUM</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Security Header</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-16</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Missing X-Content-Type-Options — MIME sniffing enabled</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• MIME-Confusion Attacks: Browsers might override the declared Content-Type header and execute non-executable files (e.g., uploaded avatar image containing script tags) as JavaScript.
+• Cross-Site Scripting via File Uploads: Uploaded text or image files can be interpreted as HTML/JS.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Add X-Content-Type-Options Header:
+   - Nginx: add_header X-Content-Type-Options &quot;nosniff&quot; always;
+   - Apache: Header always set X-Content-Type-Options &quot;nosniff&quot;</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Enforce nosniff header on all static asset servers and API endpoints.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #eab308;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#eab308;">MEDIUM</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Security Header</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-1021</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Missing X-Frame-Options — Clickjacking possible</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Clickjacking &amp; UI Redressing: Attackers can embed the target website in a transparent &lt;iframe&gt; on an attacker-controlled page.
+• Tricked User Actions: Victims believe they are clicking on the attacker&#x27;s page, but are actually clicking buttons on the embedded target (e.g., &#x27;Delete Account&#x27;, &#x27;Confirm Payment&#x27;).</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Deploy X-Frame-Options Header:
+   - Nginx: add_header X-Frame-Options &quot;DENY&quot; always; (or &quot;SAMEORIGIN&quot;)
+   - Apache: Header always set X-Frame-Options &quot;DENY&quot;
+2. Use CSP frame-ancestors: Content-Security-Policy: frame-ancestors &#x27;none&#x27;; (or &#x27;self&#x27;).</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Ensure X-Frame-Options is set to DENY or SAMEORIGIN across all authenticated web portals.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #eab308;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#eab308;">MEDIUM</span>
+      <span class="badge-prio" style="border-color:#0284c7;color:#0284c7;margin-left:6px;">P4 - Low / Hardening</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Info Disclosure</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-200</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Server header banner exposed: Vercel</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Targeted Exploit Matching: Disclosing exact web server software and version numbers (e.g., Apache 2.4.49, Nginx 1.14.0) allows attackers to look up known CVEs and deploy targeted exploit payloads.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Suppress Server Banners:
+   - Nginx: server_tokens off;
+   - Apache: ServerTokens Prod; ServerSignature Off
+   - PHP: expose_php = Off</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Disable version disclosure in web server configuration files.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #eab308;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#eab308;">MEDIUM</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSL/TLS</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-16</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSL inspection error: &#x27;&lt;&#x27; not supported between instances of &#x27;str&#x27; and &#x27;int&#x27;</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">Adversaries can utilize this SSL/TLS condition to gather intelligence or manipulate application behavior.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">Review component configuration against OWASP security guidelines and apply vendor security patches.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Review application security posture and verify proper defense-in-depth controls.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #eab308;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#eab308;">MEDIUM</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Open Redirect</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A01:2021 – Broken Access Control</span>
+      <span class="chip" style="margin:0;">CWE-601</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Unvalidated Open Redirect: Parameter &#x27;url&#x27; redirects to arbitrary external URL &#x27;https://www.viet.edu.in/?url=https://example.com&#x27;</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://viet.edu.in?url=https://example.com</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Spear Phishing &amp; Credential Harvesters: Attackers craft phishing links with the legitimate domain name (e.g., https://trusted.com/login?redirect=https://evil.com) to deceive victims into entering credentials on rogue clones.
+• OAuth Token Theft: Bypasses OAuth redirect_uri validation to leak authentication codes to external attacker servers.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Use Relative URLs: Force redirect destinations to start with a single forward slash (&#x27;/page&#x27;) and disallow double slashes (&#x27;//&#x27;).
+2. Destination Whitelisting: Validate full URLs against an explicit whitelist of trusted internal domain names before redirecting.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Review parameter validation for redirect endpoints; ensure WAF blocks off-domain redirection targets.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #22c55e;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#22c55e;">LOW</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Security Header</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-200</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Missing Referrer-Policy header</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">Adversaries can utilize this Security Header condition to gather intelligence or manipulate application behavior.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">Review component configuration against OWASP security guidelines and apply vendor security patches.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Review application security posture and verify proper defense-in-depth controls.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #22c55e;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#22c55e;">LOW</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Security Header</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-200</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Missing Permissions-Policy header</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">Adversaries can utilize this Security Header condition to gather intelligence or manipulate application behavior.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">Review component configuration against OWASP security guidelines and apply vendor security patches.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Review application security posture and verify proper defense-in-depth controls.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #06b6d4;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#06b6d4;">INFO</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSL/TLS</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-200</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Modern secure TLS version: TLSv1.3</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">Adversaries can utilize this SSL/TLS condition to gather intelligence or manipulate application behavior.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">Review component configuration against OWASP security guidelines and apply vendor security patches.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Review application security posture and verify proper defense-in-depth controls.
+  </div>
+</div>
+
+</div>
+<div class="section"><h2>🛠️ Technology Fingerprint & Infrastructure</h2><div style="margin-top:6px;">
+<span class="chip"><strong>Web Server:</strong> Vercel</span>
+<span class="chip"><strong>Frontend Library:</strong> Angular</span>
+</div></div>
+<div class="section"><h2>🌐 Discovered Subdomains</h2><table><tr><th>Subdomain</th><th>Resolved IP</th></tr>
+<tr><td>account.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>admin.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>api.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>app.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>assets.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>auth.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>aws.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>blog.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>cdn.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>cloud.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>cpanel.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.1</td></tr>
+<tr><td>css.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.1</td></tr>
+<tr><td>dashboard.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>database.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>db.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>demo.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>dev.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>docs.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.1</td></tr>
+<tr><td>ftp.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>img.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>js.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>login.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>mail.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>mysql.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>portal.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.1</td></tr>
+<tr><td>redis.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>ssh.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>staging.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.1</td></tr>
+<tr><td>static.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>status.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>support.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>test.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>vpn.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>webmail.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>www.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+</table></div>
+<div class="section"><h2>🔌 Open Ports & Network Services</h2><table><tr><th>Port</th><th>Service</th><th>Service Banner / Response</th></tr>
+<tr><td style="font-weight:bold;color:#38bdf8;">80/tcp</td><td>HTTP</td><td style="font-size:12px;color:#94a3b8;font-family:monospace;"></td></tr>
+<tr><td style="font-weight:bold;color:#38bdf8;">443/tcp</td><td>HTTPS</td><td style="font-size:12px;color:#94a3b8;font-family:monospace;"></td></tr>
+</table></div>
+<div class="section"><h2>📁 Discovered Endpoints & Attack Surface</h2><table><tr><th style="width:80px;">Status</th><th>Endpoint URL</th><th>Response Size</th></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/config.php</td><td>33820 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/graphql</td><td>33820 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.well-known/</td><td>33820 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/files</td><td>33820 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/index.php?page=</td><td>33820 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/demo</td><td>33820 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/proxy</td><td>33820 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/backend</td><td>33821 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.env.example</td><td>33821 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/wp-config.php</td><td>33821 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/swaggerui</td><td>33821 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/docker-compose.yml</td><td>33821 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/actuator/beans</td><td>33821 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/uploads</td><td>33821 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/user</td><td>33821 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/error</td><td>33821 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/index.php?file=</td><td>33821 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/v2</td><td>33821 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/prod</td><td>33821 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/metrics</td><td>33821 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/sso</td><td>33821 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/help</td><td>33821 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/administrator</td><td>33822 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/admin/panel</td><td>33822 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/settings/</td><td>33822 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/test/</td><td>33822 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/kubernetes/</td><td>33822 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/register</td><td>33822 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/dump</td><td>33822 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/graphql?query={__schema{types{name}}}</td><td>33822 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/public</td><td>33822 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/debug/default/view</td><td>33822 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/session</td><td>33822 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/version</td><td>33822 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.git/</td><td>33824 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.env</td><td>33824 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/server-status</td><td>33824 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/api/v2/</td><td>33824 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/Dockerfile</td><td>33824 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/forgot-password</td><td>33824 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/export</td><td>33824 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/actuator/health</td><td>33824 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/dashboard</td><td>33824 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/beta</td><td>33824 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/secure</td><td>33824 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/relay</td><td>33824 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/contact</td><td>33824 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.git/HEAD</td><td>33828 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/info.php</td><td>33828 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.kube/config</td><td>33828 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/login</td><td>33828 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/backups</td><td>33828 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/?next=</td><td>33828 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/external</td><td>33828 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/connect</td><td>33828 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/management</td><td>33830 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.svn/</td><td>33830 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/api/v1/</td><td>33830 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/api/</td><td>33830 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/debug/</td><td>33830 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/actuator</td><td>33830 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/profile</td><td>33830 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/assets</td><td>33830 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/tmp</td><td>33830 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/?url=</td><td>33830 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/portal</td><td>33830 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/production</td><td>33830 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/health</td><td>33830 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/oauth</td><td>33830 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/info</td><td>33830 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/plesk</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/joomla/administrator</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/drupal/admin</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/test.php</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/swagger.json</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/swagger-ui</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/jenkins/login</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/console/</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/actuator/mappings</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/account</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/download</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/file</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/cache</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/logs</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/phpPgAdmin</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/api</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/v1</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/alpha</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/ping</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/search</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/webhook</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/hello</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/faq</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/docs</td><td>33831 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/admin</td><td>33832 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/install/</td><td>33832 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/aws/</td><td>33832 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/crossdomain.xml</td><td>33832 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/backup</td><td>33832 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/?name={{7*7}}</td><td>33832 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/bridge</td><td>33832 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/manager</td><td>33835 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.ds_store</td><td>33835 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/setup/</td><td>33835 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/api/v3/</td><td>33835 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/s3/</td><td>33835 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/actuator/info</td><td>33835 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/public</td><td>33835 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/?redirect=</td><td>33835 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/development</td><td>33835 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/logout</td><td>33835 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/openid</td><td>33835 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/healthz</td><td>33835 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.svn/entries</td><td>33836 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/openapi.json</td><td>33836 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/whitelabel/</td><td>33836 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/downloads</td><td>33836 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/adminer</td><td>33836 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/cpanel</td><td>33837 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/wp-admin</td><td>33837 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/phpinfo.php</td><td>33837 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/server-info</td><td>33837 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/kubeconfig</td><td>33837 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/jenkins/</td><td>33837 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/reset-password</td><td>33837 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/users</td><td>33837 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/temp</td><td>33837 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/phpmyadmin</td><td>33837 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/app</td><td>33837 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/v3</td><td>33837 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/status</td><td>33837 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/query</td><td>33837 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/about</td><td>33837 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/admin/</td><td>33838 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/configuration.php</td><td>33838 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.aws/</td><td>33838 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/sitemap.xml</td><td>33838 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/monitor</td><td>33838 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/readyz</td><td>33838 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/admin/login</td><td>33840 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/config.xml</td><td>33840 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/config/</td><td>33840 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/wp-config.bak</td><td>33840 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/api-docs</td><td>33840 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/graphiql</td><td>33840 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/security.txt</td><td>33840 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/static</td><td>33840 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.well-known/security.txt</td><td>33840 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/index.php?path=</td><td>33840 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/?callback=</td><td>33840 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/robots.txt</td><td>33840 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/internal</td><td>33840 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/private</td><td>33840 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/oauth2</td><td>33840 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/gateway</td><td>33840 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/sessions</td><td>33840 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.git/config</td><td>33841 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/installation/</td><td>33841 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/bucket/</td><td>33841 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/upload</td><td>33841 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/log</td><td>33841 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/dev</td><td>33841 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/callback</td><td>33841 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/healthcheck</td><td>33841 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/whm</td><td>33848 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/swagger</td><td>33848 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/actuator/env</td><td>33848 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/staging</td><td>33848 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">403</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/token</td><td>33848 bytes</td></tr>
+</table></div>
+<div class="footer"><p>Generated by Mickey.AI Advanced SOC Vulnerability Scanner</p><p>For authorized defensive auditing and incident prevention.</p></div></div></body></html>

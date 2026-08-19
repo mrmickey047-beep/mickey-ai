@@ -1,0 +1,2263 @@
+{
+  "scan_id": "ebc76caa",
+  "domain": "viet.edu.in",
+  "timestamp": "2026-08-19 22:48:50",
+  "status": "completed",
+  "progress": 100,
+  "current_phase": "Audit Complete",
+  "subdomains": [
+    [
+      "blog.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "img.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "dev.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "static.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "docs.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "mysql.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "www.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "aws.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "login.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "cdn.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "ssh.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "portal.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "database.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "admin.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "dashboard.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "assets.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "cloud.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "js.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "redis.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "test.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "webmail.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "db.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "status.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "vpn.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "css.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "support.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "demo.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "app.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "staging.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "api.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "auth.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "cpanel.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "ftp.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "account.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "mail.viet.edu.in",
+      "216.198.79.1"
+    ]
+  ],
+  "open_ports": [
+    [
+      80,
+      "HTTP",
+      ""
+    ],
+    [
+      443,
+      "HTTPS",
+      ""
+    ]
+  ],
+  "tech_stack": {
+    "Web Server": "Vercel",
+    "Frontend Library": "Angular"
+  },
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_hsts",
+      "detail": "Missing HSTS header \u2014 SSL stripping risk"
+    },
+    {
+      "severity": "HIGH",
+      "type": "Security Header",
+      "id": "missing_csp",
+      "detail": "Missing CSP header \u2014 Cross-Site Scripting (XSS) mitigation absent"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_xcto",
+      "detail": "Missing X-Content-Type-Options \u2014 MIME sniffing enabled"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_xfo",
+      "detail": "Missing X-Frame-Options \u2014 Clickjacking possible"
+    },
+    {
+      "severity": "LOW",
+      "type": "Security Header",
+      "id": "missing_referrer",
+      "detail": "Missing Referrer-Policy header"
+    },
+    {
+      "severity": "LOW",
+      "type": "Security Header",
+      "id": "missing_permissions",
+      "detail": "Missing Permissions-Policy header"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Info Disclosure",
+      "id": "server_header",
+      "detail": "Server header banner exposed: Vercel"
+    },
+    {
+      "severity": "INFO",
+      "type": "SSL/TLS",
+      "id": "ssl_modern",
+      "detail": "Modern secure TLS version: TLSv1.3"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "SSL/TLS",
+      "id": "ssl_connection_error",
+      "detail": "SSL inspection error: '<' not supported between instances of 'str' and 'int'"
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?id=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49"
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?name=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49"
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?path=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49"
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?host=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49"
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?page=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49"
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?file=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49"
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?q=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49"
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?next=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49"
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?dir=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49"
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?include=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49"
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?cat=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49"
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?url=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49"
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?redirect=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49"
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?template=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49"
+    }
+  ],
+  "discovered_paths": [
+    [
+      403,
+      33821,
+      "https://viet.edu.in/test.php",
+      "Forbidden"
+    ],
+    [
+      403,
+      33821,
+      "https://viet.edu.in/downloads",
+      "Forbidden"
+    ],
+    [
+      403,
+      33821,
+      "https://viet.edu.in/oauth2",
+      "Forbidden"
+    ],
+    [
+      403,
+      33823,
+      "https://viet.edu.in/server-info",
+      "Forbidden"
+    ],
+    [
+      403,
+      33823,
+      "https://viet.edu.in/wp-config.bak",
+      "Forbidden"
+    ],
+    [
+      403,
+      33823,
+      "https://viet.edu.in/swagger-ui",
+      "Forbidden"
+    ],
+    [
+      403,
+      33823,
+      "https://viet.edu.in/dump",
+      "Forbidden"
+    ],
+    [
+      403,
+      33823,
+      "https://viet.edu.in/file",
+      "Forbidden"
+    ],
+    [
+      403,
+      33823,
+      "https://viet.edu.in/v2",
+      "Forbidden"
+    ],
+    [
+      403,
+      33823,
+      "https://viet.edu.in/connect",
+      "Forbidden"
+    ],
+    [
+      403,
+      33823,
+      "https://viet.edu.in/version",
+      "Forbidden"
+    ],
+    [
+      403,
+      33825,
+      "https://viet.edu.in/admin/panel",
+      "Forbidden"
+    ],
+    [
+      403,
+      33825,
+      "https://viet.edu.in/security.txt",
+      "Forbidden"
+    ],
+    [
+      403,
+      33825,
+      "https://viet.edu.in/kubernetes/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33825,
+      "https://viet.edu.in/prod",
+      "Forbidden"
+    ],
+    [
+      403,
+      33825,
+      "https://viet.edu.in/secure",
+      "Forbidden"
+    ],
+    [
+      403,
+      33826,
+      "https://viet.edu.in/backend",
+      "Forbidden"
+    ],
+    [
+      403,
+      33826,
+      "https://viet.edu.in/swaggerui",
+      "Forbidden"
+    ],
+    [
+      403,
+      33826,
+      "https://viet.edu.in/.svn/entries",
+      "Forbidden"
+    ],
+    [
+      403,
+      33826,
+      "https://viet.edu.in/.well-known/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33826,
+      "https://viet.edu.in/download",
+      "Forbidden"
+    ],
+    [
+      403,
+      33826,
+      "https://viet.edu.in/?name={{7*7}}",
+      "Forbidden"
+    ],
+    [
+      403,
+      33826,
+      "https://viet.edu.in/production",
+      "Forbidden"
+    ],
+    [
+      403,
+      33826,
+      "https://viet.edu.in/gateway",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/admin",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/.git/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/manager",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/joomla/administrator",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/wp-admin",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/.git/config",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/s3/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/debug/default/view",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/api/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/docker-compose.yml",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/openapi.json",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/.env.example",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/actuator/health",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/api/v3/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/actuator/env",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/actuator/info",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/console/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/user",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/uploads",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/logout",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/cache",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/tmp",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/temp",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/dashboard",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/app",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/v3",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/demo",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/api",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/portal",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/search",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/callback",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/proxy",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/help",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/docs",
+      "Forbidden"
+    ],
+    [
+      403,
+      33827,
+      "https://viet.edu.in/contact",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/whm",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/admin/login",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/.ds_store",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/jenkins/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/.aws/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/test/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/swagger",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/whitelabel/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/.well-known/security.txt",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/account",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/backup",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/index.php?file=",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/graphql?query={__schema{types{name}}}",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/index.php?page=",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/staging",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/internal",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/ping",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/oauth",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/healthz",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/admin/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/configuration.php",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/api/v1/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/install/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/kubeconfig",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/.svn/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/actuator/beans",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/forgot-password",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/adminer",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/index.php?path=",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/?redirect=",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/?callback=",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/alpha",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/monitor",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/hello",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/drupal/admin",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/plesk",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/cpanel",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/debug/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/api/v2/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/server-status",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/aws/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/actuator",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/.kube/config",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/api-docs",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/settings/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/actuator/mappings",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/register",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/profile",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/files",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/backups",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/assets",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/export",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/?url=",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/v1",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/beta",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/status",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/relay",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/sso",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/query",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/openid",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/readyz",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/sessions",
+      "Forbidden"
+    ],
+    [
+      403,
+      33833,
+      "https://viet.edu.in/config/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33833,
+      "https://viet.edu.in/.env",
+      "Forbidden"
+    ],
+    [
+      403,
+      33833,
+      "https://viet.edu.in/reset-password",
+      "Forbidden"
+    ],
+    [
+      403,
+      33833,
+      "https://viet.edu.in/logs",
+      "Forbidden"
+    ],
+    [
+      403,
+      33833,
+      "https://viet.edu.in/metrics",
+      "Forbidden"
+    ],
+    [
+      403,
+      33833,
+      "https://viet.edu.in/faq",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/management",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/config.php",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/.git/HEAD",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/sitemap.xml",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/graphiql",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/upload",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/static",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/development",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/public",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/bridge",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/token",
+      "Forbidden"
+    ],
+    [
+      403,
+      33836,
+      "https://viet.edu.in/setup/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33836,
+      "https://viet.edu.in/config.xml",
+      "Forbidden"
+    ],
+    [
+      403,
+      33836,
+      "https://viet.edu.in/graphql",
+      "Forbidden"
+    ],
+    [
+      403,
+      33836,
+      "https://viet.edu.in/crossdomain.xml",
+      "Forbidden"
+    ],
+    [
+      403,
+      33836,
+      "https://viet.edu.in/Dockerfile",
+      "Forbidden"
+    ],
+    [
+      403,
+      33836,
+      "https://viet.edu.in/users",
+      "Forbidden"
+    ],
+    [
+      403,
+      33836,
+      "https://viet.edu.in/phpmyadmin",
+      "Forbidden"
+    ],
+    [
+      403,
+      33836,
+      "https://viet.edu.in/external",
+      "Forbidden"
+    ],
+    [
+      403,
+      33836,
+      "https://viet.edu.in/private",
+      "Forbidden"
+    ],
+    [
+      403,
+      33836,
+      "https://viet.edu.in/webhook",
+      "Forbidden"
+    ],
+    [
+      403,
+      33836,
+      "https://viet.edu.in/healthcheck",
+      "Forbidden"
+    ],
+    [
+      403,
+      33841,
+      "https://viet.edu.in/administrator",
+      "Forbidden"
+    ],
+    [
+      403,
+      33841,
+      "https://viet.edu.in/jenkins/login",
+      "Forbidden"
+    ],
+    [
+      403,
+      33841,
+      "https://viet.edu.in/swagger.json",
+      "Forbidden"
+    ],
+    [
+      403,
+      33841,
+      "https://viet.edu.in/bucket/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33841,
+      "https://viet.edu.in/robots.txt",
+      "Forbidden"
+    ],
+    [
+      403,
+      33841,
+      "https://viet.edu.in/log",
+      "Forbidden"
+    ],
+    [
+      403,
+      33841,
+      "https://viet.edu.in/phpPgAdmin",
+      "Forbidden"
+    ],
+    [
+      403,
+      33841,
+      "https://viet.edu.in/dev",
+      "Forbidden"
+    ],
+    [
+      403,
+      33841,
+      "https://viet.edu.in/about",
+      "Forbidden"
+    ],
+    [
+      403,
+      33842,
+      "https://viet.edu.in/phpinfo.php",
+      "Forbidden"
+    ],
+    [
+      403,
+      33842,
+      "https://viet.edu.in/info.php",
+      "Forbidden"
+    ],
+    [
+      403,
+      33842,
+      "https://viet.edu.in/login",
+      "Forbidden"
+    ],
+    [
+      403,
+      33842,
+      "https://viet.edu.in/error",
+      "Forbidden"
+    ],
+    [
+      403,
+      33842,
+      "https://viet.edu.in/health",
+      "Forbidden"
+    ],
+    [
+      403,
+      33842,
+      "https://viet.edu.in/info",
+      "Forbidden"
+    ],
+    [
+      403,
+      33848,
+      "https://viet.edu.in/wp-config.php",
+      "Forbidden"
+    ],
+    [
+      403,
+      33848,
+      "https://viet.edu.in/installation/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33848,
+      "https://viet.edu.in/public",
+      "Forbidden"
+    ],
+    [
+      403,
+      33848,
+      "https://viet.edu.in/?next=",
+      "Forbidden"
+    ],
+    [
+      403,
+      33848,
+      "https://viet.edu.in/session",
+      "Forbidden"
+    ]
+  ],
+  "dns_records": {
+    "A": [],
+    "AAAA": [],
+    "MX": [],
+    "NS": [],
+    "TXT": [],
+    "CNAME": []
+  },
+  "logs": [
+    {
+      "time": "22:48:50",
+      "message": "Starting Mickey.AI vulnerability audit for: viet.edu.in",
+      "level": "info"
+    },
+    {
+      "time": "22:48:50",
+      "message": "Target successfully resolved: viet.edu.in \u2192 216.198.79.1",
+      "level": "success"
+    },
+    {
+      "time": "22:48:50",
+      "message": "Phase 1: Querying certificate transparency logs & DNS records in parallel...",
+      "level": "info"
+    },
+    {
+      "time": "22:48:50",
+      "message": "[DNS Brute-force] Verified 35 active subdomains",
+      "level": "success"
+    },
+    {
+      "time": "22:48:53",
+      "message": "Phase 2: High-speed TCP socket probing on host 216.198.79.1...",
+      "level": "info"
+    },
+    {
+      "time": "22:48:54",
+      "message": "[Port Scan] Open port: 80/tcp (HTTP)",
+      "level": "success"
+    },
+    {
+      "time": "22:48:58",
+      "message": "[Port Scan] Open port: 443/tcp (HTTPS)",
+      "level": "success"
+    },
+    {
+      "time": "22:49:04",
+      "message": "Phase 3: Inspecting cryptographic protocols and HTTP security headers...",
+      "level": "info"
+    },
+    {
+      "time": "22:49:05",
+      "message": "Phase 4: Scanning for common administrative endpoints and configuration exposures...",
+      "level": "info"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/administrator (33841 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/drupal/admin (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/admin (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/plesk (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/.git/ (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/manager (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/joomla/administrator (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/admin/ (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/cpanel (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/wp-admin (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/whm (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/backend (33826 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/admin/login (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/admin/panel (33825 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/jenkins/login (33841 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/management (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/setup/ (33836 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/phpinfo.php (33842 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/.git/config (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/debug/ (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/configuration.php (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/config/ (33833 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/api/v2/ (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/.ds_store (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/s3/ (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/config.xml (33836 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/config.php (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/debug/default/view (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/swaggerui (33826 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/test.php (33821 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/server-info (33823 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/server-status (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/aws/ (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/.git/HEAD (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/wp-config.php (33848 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/jenkins/ (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/actuator (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/wp-config.bak (33823 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/.kube/config (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/api/ (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/docker-compose.yml (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/openapi.json (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/swagger.json (33841 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/.env (33833 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/info.php (33842 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/graphql (33836 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/bucket/ (33841 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/api/v1/ (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/.aws/ (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/test/ (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/install/ (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/api-docs (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/kubeconfig (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/installation/ (33848 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/.svn/ (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/.svn/entries (33826 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/swagger (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/.env.example (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/actuator/health (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/api/v3/ (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/actuator/env (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/settings/ (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/swagger-ui (33823 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/actuator/info (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/actuator/mappings (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/actuator/beans (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/console/ (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/robots.txt (33841 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/whitelabel/ (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/security.txt (33825 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/.well-known/ (33826 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/sitemap.xml (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/.well-known/security.txt (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/crossdomain.xml (33836 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/graphiql (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/Dockerfile (33836 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/kubernetes/ (33825 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/login (33842 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/register (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/forgot-password (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/reset-password (33833 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/account (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/user (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/profile (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/users (33836 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/uploads (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/logout (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/download (33826 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/upload (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/files (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/backups (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/backup (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/downloads (33821 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/assets (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/dump (33823 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/static (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/public (33848 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/export (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/file (33823 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/error (33842 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/log (33841 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/cache (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/tmp (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/logs (33833 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/temp (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/adminer (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/phpmyadmin (33836 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/index.php?file= (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/?url= (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/phpPgAdmin (33841 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/?next= (33848 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/dashboard (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/graphql?query={__schema{types{name}}} (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/index.php?path= (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/?redirect= (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/?callback= (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/app (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/?name={{7*7}} (33826 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/v1 (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/index.php?page= (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/v2 (33823 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/v3 (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/demo (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/api (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/portal (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/alpha (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/beta (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/staging (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/dev (33841 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/prod (33825 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/development (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/internal (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/external (33836 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/production (33826 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:05",
+      "message": "[Endpoint] [403] https://viet.edu.in/public (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/private (33836 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/health (33842 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/secure (33825 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/status (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/monitor (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/ping (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/metrics (33833 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/search (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/webhook (33836 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/callback (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/proxy (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/gateway (33826 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/relay (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/oauth (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/sso (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/oauth2 (33821 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/query (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/bridge (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/token (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/connect (33823 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/session (33848 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/info (33842 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/openid (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/hello (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/faq (33833 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/about (33841 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/help (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/docs (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/healthcheck (33836 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/contact (33827 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/readyz (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/sessions (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/version (33823 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "[Endpoint] [403] https://viet.edu.in/healthz (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:49:06",
+      "message": "Phase 5: Concurrently testing for injection weaknesses (SQLi, XSS, Command Injection, LFI, SSRF)...",
+      "level": "info"
+    },
+    {
+      "time": "22:49:11",
+      "message": "Phase 6: Analyzing response signatures and framework fingerprints...",
+      "level": "info"
+    },
+    {
+      "time": "22:49:12",
+      "message": "Phase 7: Auditing public cloud storage buckets and DNS records...",
+      "level": "info"
+    },
+    {
+      "time": "22:49:13",
+      "message": "Generating Mickey.AI JSON & HTML security audit reports...",
+      "level": "info"
+    }
+  ],
+  "ip": "216.198.79.1",
+  "critical_count": 14,
+  "high_count": 1,
+  "medium_count": 5,
+  "low_count": 2,
+  "info_count": 1,
+  "duration_seconds": 22.83
+}

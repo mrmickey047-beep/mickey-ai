@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mickey.AI SOC Security Advisory Report - example.com</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#090d16;color:#e2e8f0;line-height:1.6;padding:24px;}
+.container{max-width:1200px;margin:0 auto;}
+.header{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:28px;margin-bottom:24px;box-shadow:0 10px 25px -5px rgba(0,0,0,0.5);}
+.header h1{color:#38bdf8;font-size:26px;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+.stats{display:flex;gap:16px;margin-top:20px;flex-wrap:wrap;}
+.stat-card{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:14px 20px;min-width:110px;text-align:center;flex:1;}
+.stat-card .num{font-size:24px;font-weight:bold;}
+.stat-card .label{color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;margin-top:4px;}
+.section{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:22px;margin-bottom:24px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.2);}
+.section h2{color:#38bdf8;margin-bottom:16px;font-size:18px;display:flex;align-items:center;gap:8px;}
+.card-finding{background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:18px;margin-bottom:16px;}
+.badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;color:#fff;}
+.badge-prio{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;background:#1e293b;color:#38bdf8;border:1px solid #334155;}
+.chip{display:inline-block;background:#1e293b;border:1px solid #334155;border-radius:6px;padding:4px 10px;margin:3px;font-size:12px;color:#cbd5e1;}
+.advisory-box{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;background:#090d16;border:1px solid #1e293b;border-radius:8px;padding:14px;}
+@media (max-width: 800px) { .advisory-box { grid-template-columns: 1fr; } }
+.adv-col h4{font-size:12px;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.threat-col h4{color:#f87171;}
+.defense-col h4{color:#34d399;}
+.adv-text{font-size:12px;color:#cbd5e1;white-space:pre-line;line-height:1.5;}
+.soc-box{margin-top:10px;background:#1e293b;border-left:3px solid #38bdf8;padding:8px 12px;border-radius:0 6px 6px 0;font-size:11px;color:#94a3b8;}
+table{width:100%;border-collapse:collapse;margin-top:8px;}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #1f2937;font-size:13px;}
+th{color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;background:#0d131f;}
+tr:hover{background:#1e293b;}
+.footer{text-align:center;color:#64748b;font-size:12px;margin-top:40px;padding-top:20px;border-top:1px solid #1e293b;}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>🛡️ Mickey.AI SOC Security Advisory & Penetration Audit Report</h1>
+<p style="color:#94a3b8;font-size:14px;">Target Domain: <strong style="color:#f8fafc;">example.com</strong> (IP: 104.20.23.154)</p>
+<p style="color:#64748b;font-size:12px;margin-top:2px;">Audit Timestamp: 2026-08-19 22:55:28 | Duration: 15.31s</p>
+<div class="stats">
+<div class="stat-card"><div class="num" style="color:#ef4444;">0</div><div class="label">Critical</div></div>
+<div class="stat-card"><div class="num" style="color:#f97316;">1</div><div class="label">High</div></div>
+<div class="stat-card"><div class="num" style="color:#eab308;">5</div><div class="label">Medium</div></div>
+<div class="stat-card"><div class="num" style="color:#22c55e;">2</div><div class="label">Low</div></div>
+<div class="stat-card"><div class="num" style="color:#06b6d4;">2</div><div class="label">Info</div></div>
+</div>
+</div>
+<div class="section"><h2>🚨 Identified Vulnerabilities & SOC Threat Analysis</h2>
+
+<div class="card-finding" style="border-left: 4px solid #f97316;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#f97316;">HIGH</span>
+      <span class="badge-prio" style="border-color:#ea580c;color:#ea580c;margin-left:6px;">P2 - High</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Security Header</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-1021</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Missing CSP header — Cross-Site Scripting (XSS) mitigation absent</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Unrestricted XSS Payload Execution: In the absence of CSP, any injected script executes without restriction.
+• Unauthorized Data Exfiltration: Injected scripts can send sensitive data to arbitrary attacker-controlled remote endpoints.
+• Unauthorized Resource Loading: Malicious stylesheets, iframes, and fonts can be loaded from external rogue domains.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Implement Content-Security-Policy (CSP): Define trusted script and resource sources:
+   - Header: Content-Security-Policy: default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://trustedcdn.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: https:;
+2. Report-Only Mode for Testing: Test CSP rules using Content-Security-Policy-Report-Only with a report-uri endpoint before enforcing.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Implement and tune CSP headers at CDN or reverse proxy layer; configure CSP violation reporting endpoint to monitor attack attempts.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #eab308;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#eab308;">MEDIUM</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Security Header</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A02:2021 – Cryptographic Failures</span>
+      <span class="chip" style="margin:0;">CWE-319</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Missing HSTS header — SSL stripping risk</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Man-in-the-Middle (MitM) SSL Stripping: Attackers on the same network (public Wi-Fi, malicious ISP) can downgrade HTTPS requests to plain HTTP.
+• Credential Sniffing: Intercept cleartext login credentials, session cookies, and sensitive API payloads in transit.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Deploy HSTS Header: Add Strict-Transport-Security with at least 1 year duration and include subdomains:
+   - Nginx: add_header Strict-Transport-Security &quot;max-age=31536000; includeSubDomains; preload&quot; always;
+   - Apache: Header always set Strict-Transport-Security &quot;max-age=31536000; includeSubDomains; preload&quot;
+2. Submit Domain to HSTS Preload List: Submit target to https://hstspreload.org so modern browsers enforce HTTPS automatically.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Configure reverse proxy / CDN edge to enforce HSTS headers across all hostnames; ensure automatic HTTP to HTTPS 301 redirection.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #eab308;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#eab308;">MEDIUM</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Security Header</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-16</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Missing X-Content-Type-Options — MIME sniffing enabled</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• MIME-Confusion Attacks: Browsers might override the declared Content-Type header and execute non-executable files (e.g., uploaded avatar image containing script tags) as JavaScript.
+• Cross-Site Scripting via File Uploads: Uploaded text or image files can be interpreted as HTML/JS.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Add X-Content-Type-Options Header:
+   - Nginx: add_header X-Content-Type-Options &quot;nosniff&quot; always;
+   - Apache: Header always set X-Content-Type-Options &quot;nosniff&quot;</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Enforce nosniff header on all static asset servers and API endpoints.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #eab308;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#eab308;">MEDIUM</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Security Header</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-1021</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Missing X-Frame-Options — Clickjacking possible</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Clickjacking &amp; UI Redressing: Attackers can embed the target website in a transparent &lt;iframe&gt; on an attacker-controlled page.
+• Tricked User Actions: Victims believe they are clicking on the attacker&#x27;s page, but are actually clicking buttons on the embedded target (e.g., &#x27;Delete Account&#x27;, &#x27;Confirm Payment&#x27;).</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Deploy X-Frame-Options Header:
+   - Nginx: add_header X-Frame-Options &quot;DENY&quot; always; (or &quot;SAMEORIGIN&quot;)
+   - Apache: Header always set X-Frame-Options &quot;DENY&quot;
+2. Use CSP frame-ancestors: Content-Security-Policy: frame-ancestors &#x27;none&#x27;; (or &#x27;self&#x27;).</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Ensure X-Frame-Options is set to DENY or SAMEORIGIN across all authenticated web portals.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #eab308;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#eab308;">MEDIUM</span>
+      <span class="badge-prio" style="border-color:#0284c7;color:#0284c7;margin-left:6px;">P4 - Low / Hardening</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Info Disclosure</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-200</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Server header banner exposed: cloudflare</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Targeted Exploit Matching: Disclosing exact web server software and version numbers (e.g., Apache 2.4.49, Nginx 1.14.0) allows attackers to look up known CVEs and deploy targeted exploit payloads.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Suppress Server Banners:
+   - Nginx: server_tokens off;
+   - Apache: ServerTokens Prod; ServerSignature Off
+   - PHP: expose_php = Off</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Disable version disclosure in web server configuration files.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #eab308;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#eab308;">MEDIUM</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSL/TLS</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-16</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSL inspection error: &#x27;&lt;&#x27; not supported between instances of &#x27;str&#x27; and &#x27;int&#x27;</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">Adversaries can utilize this SSL/TLS condition to gather intelligence or manipulate application behavior.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">Review component configuration against OWASP security guidelines and apply vendor security patches.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Review application security posture and verify proper defense-in-depth controls.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #22c55e;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#22c55e;">LOW</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Security Header</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-200</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Missing Referrer-Policy header</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">Adversaries can utilize this Security Header condition to gather intelligence or manipulate application behavior.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">Review component configuration against OWASP security guidelines and apply vendor security patches.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Review application security posture and verify proper defense-in-depth controls.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #22c55e;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#22c55e;">LOW</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Security Header</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-200</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Missing Permissions-Policy header</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">Adversaries can utilize this Security Header condition to gather intelligence or manipulate application behavior.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">Review component configuration against OWASP security guidelines and apply vendor security patches.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Review application security posture and verify proper defense-in-depth controls.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #06b6d4;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#06b6d4;">INFO</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSL/TLS</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-200</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Modern secure TLS version: TLSv1.3</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">Adversaries can utilize this SSL/TLS condition to gather intelligence or manipulate application behavior.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">Review component configuration against OWASP security guidelines and apply vendor security patches.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Review application security posture and verify proper defense-in-depth controls.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #06b6d4;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#06b6d4;">INFO</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">WAF</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-200</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">WAF signatures present in response headers: Cloudflare</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://example.com</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">Adversaries can utilize this WAF condition to gather intelligence or manipulate application behavior.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">Review component configuration against OWASP security guidelines and apply vendor security patches.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Review application security posture and verify proper defense-in-depth controls.
+  </div>
+</div>
+
+</div>
+<div class="section"><h2>🛠️ Technology Fingerprint & Infrastructure</h2><div style="margin-top:6px;">
+<span class="chip"><strong>Web Server:</strong> Cloudflare</span>
+<span class="chip"><strong>CDN/Proxy:</strong> Cloudflare</span>
+</div></div>
+<div class="section"><h2>🌐 Discovered Subdomains</h2><table><tr><th>Subdomain</th><th>Resolved IP</th></tr>
+<tr><td>www.example.com</td><td style="font-family:monospace;color:#94a3b8;">104.20.23.154</td></tr>
+</table></div>
+<div class="section"><h2>🔌 Open Ports & Network Services</h2><table><tr><th>Port</th><th>Service</th><th>Service Banner / Response</th></tr>
+<tr><td style="font-weight:bold;color:#38bdf8;">80/tcp</td><td>HTTP</td><td style="font-size:12px;color:#94a3b8;font-family:monospace;"></td></tr>
+<tr><td style="font-weight:bold;color:#38bdf8;">443/tcp</td><td>HTTPS</td><td style="font-size:12px;color:#94a3b8;font-family:monospace;"></td></tr>
+<tr><td style="font-weight:bold;color:#38bdf8;">8080/tcp</td><td>HTTP-Alt</td><td style="font-size:12px;color:#94a3b8;font-family:monospace;"></td></tr>
+<tr><td style="font-weight:bold;color:#38bdf8;">8443/tcp</td><td>HTTPS-Alt</td><td style="font-size:12px;color:#94a3b8;font-family:monospace;"></td></tr>
+</table></div>
+<div class="section"><h2>📁 Discovered Endpoints & Attack Surface</h2><table><tr><th style="width:80px;">Status</th><th>Endpoint URL</th><th>Response Size</th></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://example.com/?url=</td><td>559 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://example.com/?redirect=</td><td>559 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://example.com/?next=</td><td>559 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://example.com/?callback=</td><td>559 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://example.com/?name={{7*7}}</td><td>559 bytes</td></tr>
+</table></div>
+<div class="footer"><p>Generated by Mickey.AI Advanced SOC Vulnerability Scanner</p><p>For authorized defensive auditing and incident prevention.</p></div></div></body></html>

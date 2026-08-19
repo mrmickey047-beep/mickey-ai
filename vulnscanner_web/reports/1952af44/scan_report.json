@@ -1,0 +1,322 @@
+{
+  "scan_id": "1952af44",
+  "domain": "example.com",
+  "timestamp": "2026-08-19 22:55:28",
+  "status": "completed",
+  "progress": 100,
+  "current_phase": "Audit Complete",
+  "subdomains": [
+    [
+      "www.example.com",
+      "104.20.23.154"
+    ]
+  ],
+  "open_ports": [
+    [
+      80,
+      "HTTP",
+      ""
+    ],
+    [
+      443,
+      "HTTPS",
+      ""
+    ],
+    [
+      8080,
+      "HTTP-Alt",
+      ""
+    ],
+    [
+      8443,
+      "HTTPS-Alt",
+      ""
+    ]
+  ],
+  "tech_stack": {
+    "Web Server": "Cloudflare",
+    "CDN/Proxy": "Cloudflare"
+  },
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_hsts",
+      "detail": "Missing HSTS header \u2014 SSL stripping risk",
+      "cwe": "CWE-319: Cleartext Transmission of Sensitive Information",
+      "owasp": "A02:2021 \u2013 Cryptographic Failures",
+      "soc_priority": "P3 - Medium",
+      "category": "Transport Layer Security / Headers",
+      "attack_vectors": "\u2022 Man-in-the-Middle (MitM) SSL Stripping: Attackers on the same network (public Wi-Fi, malicious ISP) can downgrade HTTPS requests to plain HTTP.\n\u2022 Credential Sniffing: Intercept cleartext login credentials, session cookies, and sensitive API payloads in transit.",
+      "prevention": "1. Deploy HSTS Header: Add Strict-Transport-Security with at least 1 year duration and include subdomains:\n   - Nginx: add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains; preload\" always;\n   - Apache: Header always set Strict-Transport-Security \"max-age=31536000; includeSubDomains; preload\"\n2. Submit Domain to HSTS Preload List: Submit target to https://hstspreload.org so modern browsers enforce HTTPS automatically.",
+      "soc_recommendation": "Configure reverse proxy / CDN edge to enforce HSTS headers across all hostnames; ensure automatic HTTP to HTTPS 301 redirection."
+    },
+    {
+      "severity": "HIGH",
+      "type": "Security Header",
+      "id": "missing_csp",
+      "detail": "Missing CSP header \u2014 Cross-Site Scripting (XSS) mitigation absent",
+      "cwe": "CWE-1021: Improper Restriction of Rendered UI Layers or Frames",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P2 - High",
+      "category": "Client-Side Defense / Headers",
+      "attack_vectors": "\u2022 Unrestricted XSS Payload Execution: In the absence of CSP, any injected script executes without restriction.\n\u2022 Unauthorized Data Exfiltration: Injected scripts can send sensitive data to arbitrary attacker-controlled remote endpoints.\n\u2022 Unauthorized Resource Loading: Malicious stylesheets, iframes, and fonts can be loaded from external rogue domains.",
+      "prevention": "1. Implement Content-Security-Policy (CSP): Define trusted script and resource sources:\n   - Header: Content-Security-Policy: default-src 'self'; script-src 'self' https://trustedcdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:;\n2. Report-Only Mode for Testing: Test CSP rules using Content-Security-Policy-Report-Only with a report-uri endpoint before enforcing.",
+      "soc_recommendation": "Implement and tune CSP headers at CDN or reverse proxy layer; configure CSP violation reporting endpoint to monitor attack attempts."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_xcto",
+      "detail": "Missing X-Content-Type-Options \u2014 MIME sniffing enabled",
+      "cwe": "CWE-16: Configuration",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "Browser Security / MIME Sniffing",
+      "attack_vectors": "\u2022 MIME-Confusion Attacks: Browsers might override the declared Content-Type header and execute non-executable files (e.g., uploaded avatar image containing script tags) as JavaScript.\n\u2022 Cross-Site Scripting via File Uploads: Uploaded text or image files can be interpreted as HTML/JS.",
+      "prevention": "1. Add X-Content-Type-Options Header:\n   - Nginx: add_header X-Content-Type-Options \"nosniff\" always;\n   - Apache: Header always set X-Content-Type-Options \"nosniff\"",
+      "soc_recommendation": "Enforce nosniff header on all static asset servers and API endpoints."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_xfo",
+      "detail": "Missing X-Frame-Options \u2014 Clickjacking possible",
+      "cwe": "CWE-1021: Improper Restriction of Rendered UI Layers or Frames ('Clickjacking')",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "UI Layer / Clickjacking",
+      "attack_vectors": "\u2022 Clickjacking & UI Redressing: Attackers can embed the target website in a transparent <iframe> on an attacker-controlled page.\n\u2022 Tricked User Actions: Victims believe they are clicking on the attacker's page, but are actually clicking buttons on the embedded target (e.g., 'Delete Account', 'Confirm Payment').",
+      "prevention": "1. Deploy X-Frame-Options Header:\n   - Nginx: add_header X-Frame-Options \"DENY\" always; (or \"SAMEORIGIN\")\n   - Apache: Header always set X-Frame-Options \"DENY\"\n2. Use CSP frame-ancestors: Content-Security-Policy: frame-ancestors 'none'; (or 'self').",
+      "soc_recommendation": "Ensure X-Frame-Options is set to DENY or SAMEORIGIN across all authenticated web portals."
+    },
+    {
+      "severity": "LOW",
+      "type": "Security Header",
+      "id": "missing_referrer",
+      "detail": "Missing Referrer-Policy header",
+      "cwe": "CWE-200: Information Exposure",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "Security Header",
+      "attack_vectors": "Adversaries can utilize this Security Header condition to gather intelligence or manipulate application behavior.",
+      "prevention": "Review component configuration against OWASP security guidelines and apply vendor security patches.",
+      "soc_recommendation": "Review application security posture and verify proper defense-in-depth controls."
+    },
+    {
+      "severity": "LOW",
+      "type": "Security Header",
+      "id": "missing_permissions",
+      "detail": "Missing Permissions-Policy header",
+      "cwe": "CWE-200: Information Exposure",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "Security Header",
+      "attack_vectors": "Adversaries can utilize this Security Header condition to gather intelligence or manipulate application behavior.",
+      "prevention": "Review component configuration against OWASP security guidelines and apply vendor security patches.",
+      "soc_recommendation": "Review application security posture and verify proper defense-in-depth controls."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Info Disclosure",
+      "id": "server_header",
+      "detail": "Server header banner exposed: cloudflare",
+      "cwe": "CWE-200: Exposure of Sensitive Information to an Unauthorized Actor",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P4 - Low / Hardening",
+      "category": "Reconnaissance / Information Disclosure",
+      "attack_vectors": "\u2022 Targeted Exploit Matching: Disclosing exact web server software and version numbers (e.g., Apache 2.4.49, Nginx 1.14.0) allows attackers to look up known CVEs and deploy targeted exploit payloads.",
+      "prevention": "1. Suppress Server Banners:\n   - Nginx: server_tokens off;\n   - Apache: ServerTokens Prod; ServerSignature Off\n   - PHP: expose_php = Off",
+      "soc_recommendation": "Disable version disclosure in web server configuration files."
+    },
+    {
+      "severity": "INFO",
+      "type": "SSL/TLS",
+      "id": "ssl_modern",
+      "detail": "Modern secure TLS version: TLSv1.3",
+      "cwe": "CWE-200: Information Exposure",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "SSL/TLS",
+      "attack_vectors": "Adversaries can utilize this SSL/TLS condition to gather intelligence or manipulate application behavior.",
+      "prevention": "Review component configuration against OWASP security guidelines and apply vendor security patches.",
+      "soc_recommendation": "Review application security posture and verify proper defense-in-depth controls."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "SSL/TLS",
+      "id": "ssl_connection_error",
+      "detail": "SSL inspection error: '<' not supported between instances of 'str' and 'int'",
+      "cwe": "CWE-16: Configuration",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "SSL/TLS",
+      "attack_vectors": "Adversaries can utilize this SSL/TLS condition to gather intelligence or manipulate application behavior.",
+      "prevention": "Review component configuration against OWASP security guidelines and apply vendor security patches.",
+      "soc_recommendation": "Review application security posture and verify proper defense-in-depth controls."
+    },
+    {
+      "severity": "INFO",
+      "type": "WAF",
+      "id": "waf_headers",
+      "url": "https://example.com",
+      "detail": "WAF signatures present in response headers: Cloudflare",
+      "cwe": "CWE-200: Information Exposure",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "WAF",
+      "attack_vectors": "Adversaries can utilize this WAF condition to gather intelligence or manipulate application behavior.",
+      "prevention": "Review component configuration against OWASP security guidelines and apply vendor security patches.",
+      "soc_recommendation": "Review application security posture and verify proper defense-in-depth controls."
+    }
+  ],
+  "discovered_paths": [
+    [
+      200,
+      559,
+      "https://example.com/?url=",
+      "OK"
+    ],
+    [
+      200,
+      559,
+      "https://example.com/?redirect=",
+      "OK"
+    ],
+    [
+      200,
+      559,
+      "https://example.com/?next=",
+      "OK"
+    ],
+    [
+      200,
+      559,
+      "https://example.com/?callback=",
+      "OK"
+    ],
+    [
+      200,
+      559,
+      "https://example.com/?name={{7*7}}",
+      "OK"
+    ]
+  ],
+  "dns_records": {
+    "A": [],
+    "AAAA": [],
+    "MX": [],
+    "NS": [],
+    "TXT": [],
+    "CNAME": []
+  },
+  "logs": [
+    {
+      "time": "22:55:28",
+      "message": "Starting Mickey.AI vulnerability audit for: example.com",
+      "level": "info"
+    },
+    {
+      "time": "22:55:28",
+      "message": "Target successfully resolved: example.com \u2192 104.20.23.154",
+      "level": "success"
+    },
+    {
+      "time": "22:55:28",
+      "message": "Phase 1: Querying certificate transparency logs & DNS records in parallel...",
+      "level": "info"
+    },
+    {
+      "time": "22:55:28",
+      "message": "[DNS Brute-force] Verified 1 active subdomains",
+      "level": "success"
+    },
+    {
+      "time": "22:55:31",
+      "message": "Phase 2: High-speed TCP socket probing on host 104.20.23.154...",
+      "level": "info"
+    },
+    {
+      "time": "22:55:32",
+      "message": "[Port Scan] Open port: 443/tcp (HTTPS)",
+      "level": "success"
+    },
+    {
+      "time": "22:55:32",
+      "message": "[Port Scan] Open port: 80/tcp (HTTP)",
+      "level": "success"
+    },
+    {
+      "time": "22:55:32",
+      "message": "[Port Scan] Open port: 8443/tcp (HTTPS-Alt)",
+      "level": "success"
+    },
+    {
+      "time": "22:55:32",
+      "message": "[Port Scan] Open port: 8080/tcp (HTTP-Alt)",
+      "level": "success"
+    },
+    {
+      "time": "22:55:32",
+      "message": "Phase 3: Inspecting cryptographic protocols and HTTP security headers...",
+      "level": "info"
+    },
+    {
+      "time": "22:55:32",
+      "message": "Phase 4: Scanning for common administrative endpoints and configuration exposures...",
+      "level": "info"
+    },
+    {
+      "time": "22:55:32",
+      "message": "[Endpoint] [200] https://example.com/?url= (559 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:55:32",
+      "message": "[Endpoint] [200] https://example.com/?redirect= (559 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:55:32",
+      "message": "[Endpoint] [200] https://example.com/?next= (559 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:55:32",
+      "message": "[Endpoint] [200] https://example.com/?callback= (559 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:55:32",
+      "message": "[Endpoint] [200] https://example.com/?name={{7*7}} (559 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:55:33",
+      "message": "Phase 5: Concurrently testing for injection weaknesses (SQLi, XSS, Command Injection, LFI, SSRF)...",
+      "level": "info"
+    },
+    {
+      "time": "22:55:42",
+      "message": "Phase 6: Analyzing response signatures and framework fingerprints...",
+      "level": "info"
+    },
+    {
+      "time": "22:55:42",
+      "message": "Phase 7: Auditing public cloud storage buckets, DNS posture, and email security...",
+      "level": "info"
+    },
+    {
+      "time": "22:55:43",
+      "message": "Generating Mickey.AI JSON & HTML security audit reports...",
+      "level": "info"
+    }
+  ],
+  "ip": "104.20.23.154",
+  "critical_count": 0,
+  "high_count": 1,
+  "medium_count": 5,
+  "low_count": 2,
+  "info_count": 2,
+  "duration_seconds": 15.31
+}

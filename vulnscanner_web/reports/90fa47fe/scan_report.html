@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mickey.AI Security Report - viet.edu.in</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#090d16;color:#e2e8f0;line-height:1.6;padding:24px;}
+.container{max-width:1100px;margin:0 auto;}
+.header{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:28px;margin-bottom:24px;box-shadow:0 10px 25px -5px rgba(0,0,0,0.5);}
+.header h1{color:#38bdf8;font-size:26px;margin-bottom:6px;}
+.stats{display:flex;gap:16px;margin-top:20px;flex-wrap:wrap;}
+.stat-card{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:14px 20px;min-width:110px;text-align:center;flex:1;}
+.stat-card .num{font-size:24px;font-weight:bold;}
+.stat-card .label{color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;margin-top:4px;}
+.section{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:20px;margin-bottom:20px;}
+.section h2{color:#38bdf8;margin-bottom:14px;font-size:18px;display:flex;align-items:center;gap:8px;}
+table{width:100%;border-collapse:collapse;margin-top:8px;}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #1f2937;font-size:13px;}
+th{color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;background:#0d131f;}
+tr:hover{background:#1e293b;}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:700;color:#fff;}
+.chip{display:inline-block;background:#1e293b;border:1px solid #334155;border-radius:6px;padding:4px 10px;margin:3px;font-size:12px;color:#cbd5e1;}
+.footer{text-align:center;color:#64748b;font-size:12px;margin-top:40px;padding-top:20px;border-top:1px solid #1e293b;}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>🛡️ Mickey.AI Security Assessment & Vulnerability Audit Report</h1>
+<p style="color:#94a3b8;font-size:14px;">Target Domain: <strong style="color:#f8fafc;">viet.edu.in</strong> (IP: 216.198.79.1)</p>
+<p style="color:#64748b;font-size:12px;margin-top:2px;">Scan Executed: 2026-08-19 22:48:16</p>
+<div class="stats">
+<div class="stat-card"><div class="num" style="color:#ef4444;">20</div><div class="label">Critical</div></div>
+<div class="stat-card"><div class="num" style="color:#f97316;">1</div><div class="label">High</div></div>
+<div class="stat-card"><div class="num" style="color:#eab308;">5</div><div class="label">Medium</div></div>
+<div class="stat-card"><div class="num" style="color:#22c55e;">3</div><div class="label">Low</div></div>
+<div class="stat-card"><div class="num" style="color:#06b6d4;">1</div><div class="label">Info</div></div>
+</div>
+</div>
+<div class="section"><h2>⚠️ Vulnerabilities & Security Findings</h2><table><tr><th style="width:100px;">Severity</th><th style="width:180px;">Category</th><th>Details & Observation</th></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in?include=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in?path=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in?host=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in?next=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in?redirect=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in?template=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in/admin/login?id=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in/admin/login?file=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in/admin/login?page=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in/admin/login?q=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in/admin/login?name=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in/admin/login?url=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in/admin/login?cat=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in/admin/login?dir=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in/admin/login?include=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in/admin/login?path=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in/admin/login?host=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in/admin/login?next=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in/admin/login?redirect=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#ef4444;">CRITICAL</span></td><td>SSTI</td><td>SSTI: {{7*7}} evaluated to 49<div style="font-size:11px;color:#38bdf8;margin-top:4px;font-family:monospace;">Target URL: https://viet.edu.in/admin/login?template=%7B%7B7%2A7%7D%7D</div></td></tr>
+<tr><td><span class="badge" style="background:#f97316;">HIGH</span></td><td>Security Header</td><td>Missing CSP header — Cross-Site Scripting (XSS) mitigation absent</td></tr>
+<tr><td><span class="badge" style="background:#eab308;">MEDIUM</span></td><td>Security Header</td><td>Missing X-Content-Type-Options — MIME sniffing enabled</td></tr>
+<tr><td><span class="badge" style="background:#eab308;">MEDIUM</span></td><td>Security Header</td><td>Missing X-Frame-Options — Clickjacking possible</td></tr>
+<tr><td><span class="badge" style="background:#eab308;">MEDIUM</span></td><td>Info Disclosure</td><td>Server header banner exposed: Vercel</td></tr>
+<tr><td><span class="badge" style="background:#eab308;">MEDIUM</span></td><td>CORS</td><td>Wildcard CORS origin (*) configured</td></tr>
+<tr><td><span class="badge" style="background:#eab308;">MEDIUM</span></td><td>SSL/TLS</td><td>SSL inspection error: &#x27;&lt;&#x27; not supported between instances of &#x27;str&#x27; and &#x27;int&#x27;</td></tr>
+<tr><td><span class="badge" style="background:#22c55e;">LOW</span></td><td>Security Header</td><td>Missing Referrer-Policy header</td></tr>
+<tr><td><span class="badge" style="background:#22c55e;">LOW</span></td><td>Security Header</td><td>Missing Permissions-Policy header</td></tr>
+<tr><td><span class="badge" style="background:#22c55e;">LOW</span></td><td>Security Header</td><td>HSTS missing includeSubDomains directive</td></tr>
+<tr><td><span class="badge" style="background:#06b6d4;">INFO</span></td><td>SSL/TLS</td><td>Modern secure TLS version: TLSv1.3</td></tr>
+</table></div>
+<div class="section"><h2>🛠️ Technology Fingerprint</h2><div style="margin-top:6px;">
+<span class="chip"><strong>Web Server:</strong> Vercel</span>
+<span class="chip"><strong>Frontend Library:</strong> Angular</span>
+</div></div>
+<div class="section"><h2>🌐 Discovered Subdomains</h2><table><tr><th>Subdomain</th><th>Resolved IP</th></tr>
+<tr><td>account.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>admin.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.1</td></tr>
+<tr><td>api.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>app.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>assets.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>auth.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>aws.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>blog.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>cdn.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>cloud.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>cpanel.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.1</td></tr>
+<tr><td>css.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.1</td></tr>
+<tr><td>dashboard.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>database.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>db.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.1</td></tr>
+<tr><td>demo.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>dev.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>docs.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>ftp.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>img.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>js.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>login.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>mail.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>mysql.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>portal.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.1</td></tr>
+<tr><td>redis.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>ssh.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>staging.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.1</td></tr>
+<tr><td>static.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>status.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>support.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>test.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>vpn.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>webmail.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>www.viet.edu.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.1</td></tr>
+</table></div>
+<div class="section"><h2>🔌 Open Ports & Services</h2><table><tr><th>Port</th><th>Service</th><th>Service Banner / Response</th></tr>
+<tr><td style="font-weight:bold;color:#38bdf8;">80/tcp</td><td>HTTP</td><td style="font-size:12px;color:#94a3b8;font-family:monospace;"></td></tr>
+<tr><td style="font-weight:bold;color:#38bdf8;">443/tcp</td><td>HTTPS</td><td style="font-size:12px;color:#94a3b8;font-family:monospace;"></td></tr>
+</table></div>
+<div class="section"><h2>📁 Discovered Endpoints & Paths</h2><table><tr><th style="width:80px;">Status</th><th>Endpoint URL</th><th>Response Size</th></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/admin/panel</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/admin/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/administrator</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/drupal/admin</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/admin/login</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/backend</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/joomla/administrator</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/cpanel</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/manager</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.git/config</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/whm</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/admin</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.ds_store</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/config/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.svn/entries</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.env</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/plesk</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.git/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.svn/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/wp-admin</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.git/HEAD</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/config.php</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/management</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.env.example</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/settings/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/install/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/config.xml</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/wp-config.bak</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/wp-config.php</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/setup/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/test/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/installation/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/phpinfo.php</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/test.php</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/info.php</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/server-info</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/swagger.json</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/configuration.php</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/swagger</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/swaggerui</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/swagger-ui</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/graphql</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/server-status</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/openapi.json</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/graphiql</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.aws/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/aws/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/docker-compose.yml</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/s3/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/kubeconfig</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/bucket/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/jenkins/login</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/Dockerfile</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/kubernetes/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/debug/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.kube/config</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/debug/default/view</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/jenkins/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/actuator</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/actuator/mappings</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/actuator/beans</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/actuator/info</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/actuator/health</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/actuator/env</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/console/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.well-known/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/whitelabel/</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/.well-known/security.txt</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/security.txt</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/robots.txt</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/crossdomain.xml</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/sitemap.xml</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/register</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/login</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/reset-password</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/forgot-password</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/logout</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/user</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/upload</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/users</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/account</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/uploads</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/downloads</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/download</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/file</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/files</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/public</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/static</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/backup</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/backups</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/profile</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/dump</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/export</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/tmp</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/temp</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/log</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/error</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/logs</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/phpPgAdmin</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/index.php?page=</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/adminer</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/assets</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/?url=</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/index.php?file=</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/index.php?path=</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/?next=</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/?callback=</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/graphql?query={__schema{types{name}}}</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/dashboard</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/cache</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/?name={{7*7}}</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/portal</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/?redirect=</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/phpmyadmin</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/v1</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/app</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/v2</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/alpha</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/demo</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/beta</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/prod</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/staging</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/v3</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/production</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/development</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/dev</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/public</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/secure</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/private</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/health</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/internal</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/monitor</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/metrics</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/external</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/ping</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/status</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/search</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/query</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/callback</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/proxy</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/bridge</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/webhook</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/gateway</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/relay</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/sso</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/oauth</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/oauth2</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/connect</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/openid</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/token</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/sessions</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/about</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/contact</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/info</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/faq</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/docs</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/hello</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/session</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/healthcheck</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/help</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/version</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/readyz</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/healthz</td><td>3180 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://viet.edu.in/api</td><td>3286 bytes</td></tr>
+</table></div>
+<div class="footer"><p>Generated by Mickey.AI Advanced Vulnerability Scanner</p><p>Strictly for authorized audit and defense verification purposes.</p></div></div></body></html>

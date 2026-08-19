@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mickey.AI SOC Security Advisory Report - mickeyy.in</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#090d16;color:#e2e8f0;line-height:1.6;padding:24px;}
+.container{max-width:1200px;margin:0 auto;}
+.header{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:28px;margin-bottom:24px;box-shadow:0 10px 25px -5px rgba(0,0,0,0.5);}
+.header h1{color:#38bdf8;font-size:26px;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+.stats{display:flex;gap:16px;margin-top:20px;flex-wrap:wrap;}
+.stat-card{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:14px 20px;min-width:110px;text-align:center;flex:1;}
+.stat-card .num{font-size:24px;font-weight:bold;}
+.stat-card .label{color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;margin-top:4px;}
+.section{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:22px;margin-bottom:24px;box-shadow:0 4px 6px -1px rgba(0,0,0,0.2);}
+.section h2{color:#38bdf8;margin-bottom:16px;font-size:18px;display:flex;align-items:center;gap:8px;}
+.card-finding{background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:18px;margin-bottom:16px;}
+.badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:11px;font-weight:700;color:#fff;}
+.badge-prio{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;background:#1e293b;color:#38bdf8;border:1px solid #334155;}
+.chip{display:inline-block;background:#1e293b;border:1px solid #334155;border-radius:6px;padding:4px 10px;margin:3px;font-size:12px;color:#cbd5e1;}
+.advisory-box{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;background:#090d16;border:1px solid #1e293b;border-radius:8px;padding:14px;}
+@media (max-width: 800px) { .advisory-box { grid-template-columns: 1fr; } }
+.adv-col h4{font-size:12px;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+.threat-col h4{color:#f87171;}
+.defense-col h4{color:#34d399;}
+.adv-text{font-size:12px;color:#cbd5e1;white-space:pre-line;line-height:1.5;}
+.soc-box{margin-top:10px;background:#1e293b;border-left:3px solid #38bdf8;padding:8px 12px;border-radius:0 6px 6px 0;font-size:11px;color:#94a3b8;}
+table{width:100%;border-collapse:collapse;margin-top:8px;}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #1f2937;font-size:13px;}
+th{color:#94a3b8;font-size:11px;text-transform:uppercase;letter-spacing:0.05em;background:#0d131f;}
+tr:hover{background:#1e293b;}
+.footer{text-align:center;color:#64748b;font-size:12px;margin-top:40px;padding-top:20px;border-top:1px solid #1e293b;}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<h1>🛡️ Mickey.AI SOC Security Advisory & Penetration Audit Report</h1>
+<p style="color:#94a3b8;font-size:14px;">Target Domain: <strong style="color:#f8fafc;">mickeyy.in</strong> (IP: 64.29.17.1)</p>
+<p style="color:#64748b;font-size:12px;margin-top:2px;">Audit Timestamp: 2026-08-19 23:20:10 | Duration: 23.28s</p>
+<div class="stats">
+<div class="stat-card"><div class="num" style="color:#ef4444;">2</div><div class="label">Critical</div></div>
+<div class="stat-card"><div class="num" style="color:#f97316;">1</div><div class="label">High</div></div>
+<div class="stat-card"><div class="num" style="color:#eab308;">6</div><div class="label">Medium</div></div>
+<div class="stat-card"><div class="num" style="color:#22c55e;">3</div><div class="label">Low</div></div>
+<div class="stat-card"><div class="num" style="color:#06b6d4;">1</div><div class="label">Info</div></div>
+</div>
+</div>
+<div class="section"><h2>🚨 Identified Vulnerabilities & SOC Threat Analysis</h2>
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://mickeyy.in?redirect=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #ef4444;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#ef4444;">CRITICAL</span>
+      <span class="badge-prio" style="border-color:#dc2626;color:#dc2626;margin-left:6px;">P1 - Critical Urgent</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSTI</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A03:2021 – Injection</span>
+      <span class="chip" style="margin:0;">CWE-1336</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSTI: {{7*7}} evaluated to 49</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://mickeyy.in?template=%7B%7B7%2A7%7D%7D</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.
+• Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.
+• Lateral Movement: Use compromised web application node as a pivot into internal network segments.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f&#x27;Hello {user}&#x27;)).
+2. Pass Variables into Context: Always pass user input as template variables: render_template(&#x27;hello.html&#x27;, user=user_input).
+3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #f97316;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#f97316;">HIGH</span>
+      <span class="badge-prio" style="border-color:#ea580c;color:#ea580c;margin-left:6px;">P2 - High</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Security Header</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-1021</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Missing CSP header — Cross-Site Scripting (XSS) mitigation absent</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Unrestricted XSS Payload Execution: In the absence of CSP, any injected script executes without restriction.
+• Unauthorized Data Exfiltration: Injected scripts can send sensitive data to arbitrary attacker-controlled remote endpoints.
+• Unauthorized Resource Loading: Malicious stylesheets, iframes, and fonts can be loaded from external rogue domains.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Implement Content-Security-Policy (CSP): Define trusted script and resource sources:
+   - Header: Content-Security-Policy: default-src &#x27;self&#x27;; script-src &#x27;self&#x27; https://trustedcdn.com; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data: https:;
+2. Report-Only Mode for Testing: Test CSP rules using Content-Security-Policy-Report-Only with a report-uri endpoint before enforcing.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Implement and tune CSP headers at CDN or reverse proxy layer; configure CSP violation reporting endpoint to monitor attack attempts.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #eab308;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#eab308;">MEDIUM</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Security Header</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-16</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Missing X-Content-Type-Options — MIME sniffing enabled</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• MIME-Confusion Attacks: Browsers might override the declared Content-Type header and execute non-executable files (e.g., uploaded avatar image containing script tags) as JavaScript.
+• Cross-Site Scripting via File Uploads: Uploaded text or image files can be interpreted as HTML/JS.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Add X-Content-Type-Options Header:
+   - Nginx: add_header X-Content-Type-Options &quot;nosniff&quot; always;
+   - Apache: Header always set X-Content-Type-Options &quot;nosniff&quot;</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Enforce nosniff header on all static asset servers and API endpoints.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #eab308;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#eab308;">MEDIUM</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Security Header</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-1021</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Missing X-Frame-Options — Clickjacking possible</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Clickjacking &amp; UI Redressing: Attackers can embed the target website in a transparent &lt;iframe&gt; on an attacker-controlled page.
+• Tricked User Actions: Victims believe they are clicking on the attacker&#x27;s page, but are actually clicking buttons on the embedded target (e.g., &#x27;Delete Account&#x27;, &#x27;Confirm Payment&#x27;).</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Deploy X-Frame-Options Header:
+   - Nginx: add_header X-Frame-Options &quot;DENY&quot; always; (or &quot;SAMEORIGIN&quot;)
+   - Apache: Header always set X-Frame-Options &quot;DENY&quot;
+2. Use CSP frame-ancestors: Content-Security-Policy: frame-ancestors &#x27;none&#x27;; (or &#x27;self&#x27;).</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Ensure X-Frame-Options is set to DENY or SAMEORIGIN across all authenticated web portals.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #eab308;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#eab308;">MEDIUM</span>
+      <span class="badge-prio" style="border-color:#0284c7;color:#0284c7;margin-left:6px;">P4 - Low / Hardening</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Info Disclosure</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-200</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Server header banner exposed: Vercel</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Targeted Exploit Matching: Disclosing exact web server software and version numbers (e.g., Apache 2.4.49, Nginx 1.14.0) allows attackers to look up known CVEs and deploy targeted exploit payloads.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Suppress Server Banners:
+   - Nginx: server_tokens off;
+   - Apache: ServerTokens Prod; ServerSignature Off
+   - PHP: expose_php = Off</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Disable version disclosure in web server configuration files.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #eab308;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#eab308;">MEDIUM</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">CORS</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A01:2021 – Broken Access Control</span>
+      <span class="chip" style="margin:0;">CWE-942</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Wildcard CORS origin (*) configured</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Cross-Origin Data Harvesting: Any malicious website visited by an authenticated victim can make cross-origin AJAX requests and read sensitive API response payloads.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Restrict CORS Allowed Origins: Explicitly validate the Origin header against a strict whitelist of approved front-end domains instead of reflecting &#x27;*&#x27; or &#x27;null&#x27;.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Review CORS origin validation logic in backend API gateways and remove wildcard policies on authenticated endpoints.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #eab308;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#eab308;">MEDIUM</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSL/TLS</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-16</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">SSL inspection error: &#x27;&lt;&#x27; not supported between instances of &#x27;str&#x27; and &#x27;int&#x27;</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">Adversaries can utilize this SSL/TLS condition to gather intelligence or manipulate application behavior.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">Review component configuration against OWASP security guidelines and apply vendor security patches.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Review application security posture and verify proper defense-in-depth controls.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #eab308;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#eab308;">MEDIUM</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Open Redirect</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A01:2021 – Broken Access Control</span>
+      <span class="chip" style="margin:0;">CWE-601</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Unvalidated Open Redirect: Parameter &#x27;url&#x27; redirects to arbitrary external URL &#x27;https://www.mickeyy.in/?url=https://example.com&#x27;</p>
+  <div style="font-size:11px;color:#38bdf8;margin-top:6px;font-family:monospace;word-break:break-all;"><strong>Target URL:</strong> https://mickeyy.in?url=https://example.com</div>
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">• Spear Phishing &amp; Credential Harvesters: Attackers craft phishing links with the legitimate domain name (e.g., https://trusted.com/login?redirect=https://evil.com) to deceive victims into entering credentials on rogue clones.
+• OAuth Token Theft: Bypasses OAuth redirect_uri validation to leak authentication codes to external attacker servers.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">1. Use Relative URLs: Force redirect destinations to start with a single forward slash (&#x27;/page&#x27;) and disallow double slashes (&#x27;//&#x27;).
+2. Destination Whitelisting: Validate full URLs against an explicit whitelist of trusted internal domain names before redirecting.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Review parameter validation for redirect endpoints; ensure WAF blocks off-domain redirection targets.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #22c55e;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#22c55e;">LOW</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Security Header</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-200</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Missing Referrer-Policy header</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">Adversaries can utilize this Security Header condition to gather intelligence or manipulate application behavior.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">Review component configuration against OWASP security guidelines and apply vendor security patches.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Review application security posture and verify proper defense-in-depth controls.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #22c55e;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#22c55e;">LOW</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Security Header</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-200</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Missing Permissions-Policy header</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">Adversaries can utilize this Security Header condition to gather intelligence or manipulate application behavior.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">Review component configuration against OWASP security guidelines and apply vendor security patches.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Review application security posture and verify proper defense-in-depth controls.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #22c55e;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#22c55e;">LOW</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">Security Header</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-200</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">HSTS missing includeSubDomains directive</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">Adversaries can utilize this Security Header condition to gather intelligence or manipulate application behavior.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">Review component configuration against OWASP security guidelines and apply vendor security patches.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Review application security posture and verify proper defense-in-depth controls.
+  </div>
+</div>
+
+
+<div class="card-finding" style="border-left: 4px solid #06b6d4;">
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+    <div>
+      <span class="badge" style="background:#06b6d4;">INFO</span>
+      <span class="badge-prio" style="border-color:#d97706;color:#d97706;margin-left:6px;">P3 - Medium</span>
+      <strong style="font-size:15px;color:#f8fafc;margin-left:8px;">SSL/TLS</strong>
+    </div>
+    <div style="font-size:11px;color:#94a3b8;">
+      <span class="chip" style="margin:0;">A05:2021 – Security Misconfiguration</span>
+      <span class="chip" style="margin:0;">CWE-200</span>
+    </div>
+  </div>
+
+  <p style="color:#e2e8f0;font-size:13px;margin-top:4px;">Modern secure TLS version: TLSv1.3</p>
+  
+
+  <div class="advisory-box">
+    <div class="adv-col threat-col">
+      <h4>⚔️ Potential Attack Vectors & Exploitation</h4>
+      <div class="adv-text">Adversaries can utilize this SSL/TLS condition to gather intelligence or manipulate application behavior.</div>
+    </div>
+    <div class="adv-col defense-col">
+      <h4>🛡️ How to Prevent & Remediate</h4>
+      <div class="adv-text">Review component configuration against OWASP security guidelines and apply vendor security patches.</div>
+    </div>
+  </div>
+
+  <div class="soc-box">
+    <strong>📋 SOC Analyst Recommendation:</strong> Review application security posture and verify proper defense-in-depth controls.
+  </div>
+</div>
+
+</div>
+<div class="section"><h2>🛠️ Technology Fingerprint & Infrastructure</h2><div style="margin-top:6px;">
+<span class="chip"><strong>Web Server:</strong> Vercel</span>
+<span class="chip"><strong>Frontend Library:</strong> Angular</span>
+</div></div>
+<div class="section"><h2>🌐 Discovered Subdomains</h2><table><tr><th>Subdomain</th><th>Resolved IP</th></tr>
+<tr><td>account.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>admin.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>api.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>app.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>assets.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>auth.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.1</td></tr>
+<tr><td>aws.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>blog.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>cdn.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>cloud.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>cpanel.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>css.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>dashboard.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>database.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.1</td></tr>
+<tr><td>db.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>demo.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>dev.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>docs.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>ftp.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>img.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>js.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>login.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>mail.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>mysql.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>portal.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.1</td></tr>
+<tr><td>redis.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>ssh.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>staging.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>static.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.1</td></tr>
+<tr><td>status.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>support.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.65</td></tr>
+<tr><td>test.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>vpn.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">216.198.79.1</td></tr>
+<tr><td>webmail.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.65</td></tr>
+<tr><td>www.mickeyy.in</td><td style="font-family:monospace;color:#94a3b8;">64.29.17.1</td></tr>
+</table></div>
+<div class="section"><h2>🔌 Open Ports & Network Services</h2><table><tr><th>Port</th><th>Service</th><th>Service Banner / Response</th></tr>
+<tr><td style="font-weight:bold;color:#38bdf8;">80/tcp</td><td>HTTP</td><td style="font-size:12px;color:#94a3b8;font-family:monospace;"></td></tr>
+<tr><td style="font-weight:bold;color:#38bdf8;">443/tcp</td><td>HTTPS</td><td style="font-size:12px;color:#94a3b8;font-family:monospace;"></td></tr>
+</table></div>
+<div class="section"><h2>📁 Discovered Endpoints & Attack Surface</h2><table><tr><th style="width:80px;">Status</th><th>Endpoint URL</th><th>Response Size</th></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/joomla/administrator</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/configuration.php</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/whm</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/.svn/entries</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/wp-admin</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/wp-config.bak</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/admin/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/server-info</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/plesk</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/admin/panel</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/.git/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/.git/HEAD</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/installation/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/server-status</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/management</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/backend</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/config/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/cpanel</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/swagger.json</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/admin</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/manager</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/setup/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/s3/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/.git/config</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/.ds_store</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/drupal/admin</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/config.php</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/docker-compose.yml</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/install/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/administrator</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/admin/login</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/test.php</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/graphql</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/.env.example</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/aws/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/kubernetes/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/Dockerfile</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/swagger-ui</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/kubeconfig</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/jenkins/login</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/wp-config.php</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/debug/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/bucket/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/info.php</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/graphiql</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/.env</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/openapi.json</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/swaggerui</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/jenkins/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/phpinfo.php</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/.svn/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/test/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/settings/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/config.xml</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/debug/default/view</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/.kube/config</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/swagger</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/.aws/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/actuator</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/actuator/beans</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/actuator/info</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/actuator/env</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/actuator/health</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/whitelabel/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/console/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/actuator/mappings</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/security.txt</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/sitemap.xml</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/login</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/.well-known/security.txt</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/logout</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/robots.txt</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/reset-password</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/user</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/account</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/file</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/upload</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/profile</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/register</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/forgot-password</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/users</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/backups</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/static</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/uploads</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/downloads</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/public</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/crossdomain.xml</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/download</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/backup</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/cache</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/temp</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/export</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/assets</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/tmp</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/log</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/logs</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/phpmyadmin</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/files</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/.well-known/</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/error</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/dump</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/adminer</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/phpPgAdmin</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/index.php?page=</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/index.php?path=</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/index.php?file=</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/?redirect=</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/?url=</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/?next=</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/dashboard</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/?callback=</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/portal</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/v2</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/app</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/v1</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/?name={{7*7}}</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/graphql?query={__schema{types{name}}}</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/v3</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/beta</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/alpha</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/demo</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/prod</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/external</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/dev</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/staging</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/secure</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/production</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/private</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/internal</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/health</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/status</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/ping</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/public</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/proxy</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/gateway</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/metrics</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/query</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/webhook</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/search</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/monitor</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/oauth2</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/callback</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/sso</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/connect</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/relay</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/oauth</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/token</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/bridge</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/session</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/contact</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/openid</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/info</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/docs</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/faq</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/about</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/healthcheck</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/sessions</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/help</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/version</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/hello</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/development</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/readyz</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/healthz</td><td>3140 bytes</td></tr>
+<tr><td><span class="badge" style="background:#334155;">200</span></td><td style="font-family:monospace;font-size:12px;">https://mickeyy.in/api</td><td>3286 bytes</td></tr>
+</table></div>
+<div class="footer"><p>Generated by Mickey.AI Advanced SOC Vulnerability Scanner</p><p>For authorized defensive auditing and incident prevention.</p></div></div></body></html>

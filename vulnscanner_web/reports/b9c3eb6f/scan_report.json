@@ -1,0 +1,823 @@
+{
+  "scan_id": "b9c3eb6f",
+  "domain": "viet.edu.in",
+  "timestamp": "2026-08-19 22:31:20",
+  "status": "completed",
+  "progress": 100,
+  "current_phase": "Complete",
+  "subdomains": [
+    [
+      "dashboard.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "ssh.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "demo.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "database.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "cdn.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "status.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "ftp.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "staging.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "static.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "dev.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "redis.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "mail.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "www.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "webmail.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "db.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "api.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "aws.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "auth.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "img.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "support.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "test.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "portal.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "cloud.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "login.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "account.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "admin.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "app.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "css.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "js.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "mysql.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "vpn.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "docs.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "assets.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "blog.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "cpanel.viet.edu.in",
+      "64.29.17.65"
+    ]
+  ],
+  "open_ports": [
+    [
+      80,
+      "HTTP",
+      ""
+    ],
+    [
+      443,
+      "HTTPS",
+      ""
+    ]
+  ],
+  "tech_stack": {
+    "Web Server": "Vercel",
+    "Frontend Library": "Angular"
+  },
+  "findings": [
+    {
+      "severity": "HIGH",
+      "type": "Security Header",
+      "id": "missing_csp",
+      "detail": "Missing CSP header \u2014 Cross-Site Scripting (XSS) mitigation absent"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_xcto",
+      "detail": "Missing X-Content-Type-Options \u2014 MIME sniffing enabled"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_xfo",
+      "detail": "Missing X-Frame-Options \u2014 Clickjacking possible"
+    },
+    {
+      "severity": "LOW",
+      "type": "Security Header",
+      "id": "missing_referrer",
+      "detail": "Missing Referrer-Policy header"
+    },
+    {
+      "severity": "LOW",
+      "type": "Security Header",
+      "id": "missing_permissions",
+      "detail": "Missing Permissions-Policy header"
+    },
+    {
+      "severity": "LOW",
+      "type": "Security Header",
+      "id": "hsts_no_sub",
+      "detail": "HSTS missing includeSubDomains directive"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Info Disclosure",
+      "id": "server_header",
+      "detail": "Server header banner exposed: Vercel"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "CORS",
+      "id": "cors_wildcard",
+      "detail": "Wildcard CORS origin (*) configured"
+    },
+    {
+      "severity": "INFO",
+      "type": "SSL/TLS",
+      "id": "ssl_modern",
+      "detail": "Modern secure TLS version: TLSv1.3"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "SSL/TLS",
+      "id": "ssl_connection_error",
+      "detail": "SSL inspection error: '<' not supported between instances of 'str' and 'int'"
+    }
+  ],
+  "discovered_paths": [
+    [
+      200,
+      3180,
+      "https://viet.edu.in/backend",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/admin/",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/.git/config",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/wp-admin",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/.env",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/info.php",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/administrator",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/admin",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/admin/login",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/wp-config.php",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/phpinfo.php",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/.git/HEAD",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/.ds_store",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/test.php",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/management",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/admin/panel",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/config.php",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/server-status",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/config.xml",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/config/",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/server-info",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/.env.example",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/.git/",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/swagger",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/swagger-ui",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/openapi.json",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/swagger.json",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/graphql",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/.aws/",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/s3/",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/docker-compose.yml",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/manager",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/Dockerfile",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/actuator/health",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/actuator/info",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/actuator",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/graphiql",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/adminer",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/sitemap.xml",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/robots.txt",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/phpmyadmin",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/backup",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/actuator/env",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/backups",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/.well-known/security.txt",
+      "OK"
+    ],
+    [
+      200,
+      3180,
+      "https://viet.edu.in/dump",
+      "OK"
+    ]
+  ],
+  "dns_records": {
+    "A": [],
+    "AAAA": [],
+    "MX": [],
+    "NS": [],
+    "TXT": [],
+    "CNAME": []
+  },
+  "logs": [
+    {
+      "time": "22:31:20",
+      "message": "Starting Mickey.AI vulnerability audit for: viet.edu.in",
+      "level": "info"
+    },
+    {
+      "time": "22:31:20",
+      "message": "Target successfully resolved: viet.edu.in \u2192 216.198.79.1",
+      "level": "success"
+    },
+    {
+      "time": "22:31:20",
+      "message": "Phase 1: Querying certificate transparency logs & DNS records in parallel...",
+      "level": "info"
+    },
+    {
+      "time": "22:31:20",
+      "message": "[DNS Brute-force] Verified 35 active subdomains",
+      "level": "success"
+    },
+    {
+      "time": "22:31:21",
+      "message": "[CertSpotter] Found 2 subdomains",
+      "level": "success"
+    },
+    {
+      "time": "22:31:30",
+      "message": "Phase 2: High-speed TCP socket probing on host 216.198.79.1...",
+      "level": "info"
+    },
+    {
+      "time": "22:31:30",
+      "message": "[Port Scan] Open port: 80/tcp (HTTP)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:31",
+      "message": "[Port Scan] Open port: 443/tcp (HTTPS)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:31",
+      "message": "Phase 3: Inspecting cryptographic protocols and HTTP security headers...",
+      "level": "info"
+    },
+    {
+      "time": "22:31:31",
+      "message": "Phase 4: Scanning for common administrative endpoints and configuration exposures...",
+      "level": "info"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/backend (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/admin/ (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/.git/config (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/wp-admin (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/.env (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/info.php (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/administrator (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/admin (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/admin/login (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/wp-config.php (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/phpinfo.php (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/.git/HEAD (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/.ds_store (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/test.php (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/management (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/admin/panel (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/config.php (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/server-status (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/config.xml (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/config/ (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/server-info (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/.env.example (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/.git/ (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/swagger (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/swagger-ui (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/openapi.json (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/swagger.json (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/graphql (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/.aws/ (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/s3/ (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/docker-compose.yml (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/manager (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/Dockerfile (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/actuator/health (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/actuator/info (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/actuator (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/graphiql (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/adminer (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/sitemap.xml (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/robots.txt (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/phpmyadmin (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/backup (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/actuator/env (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/backups (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/.well-known/security.txt (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "[Endpoint] [200] https://viet.edu.in/dump (3180 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "22:31:32",
+      "message": "Phase 5: Concurrently testing for injection weaknesses (SQLi, XSS, Path Traversal, Host Injection)...",
+      "level": "info"
+    },
+    {
+      "time": "22:31:33",
+      "message": "Phase 6: Analyzing response signatures and framework fingerprints...",
+      "level": "info"
+    },
+    {
+      "time": "22:31:33",
+      "message": "Phase 7: Auditing public cloud storage buckets and DNS records...",
+      "level": "info"
+    },
+    {
+      "time": "22:31:34",
+      "message": "Generating Mickey.AI JSON & HTML security audit reports...",
+      "level": "info"
+    }
+  ],
+  "ip": "216.198.79.1",
+  "critical_count": 0,
+  "high_count": 1,
+  "medium_count": 5,
+  "low_count": 3,
+  "info_count": 1,
+  "duration_seconds": 14.41
+}

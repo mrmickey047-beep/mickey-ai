@@ -1,0 +1,204 @@
+{
+  "scan_id": "7ba0b684",
+  "domain": "example.com",
+  "timestamp": "2026-08-19 22:16:46",
+  "status": "completed",
+  "progress": 100,
+  "current_phase": "Complete",
+  "subdomains": [
+    [
+      "www.example.com",
+      "104.20.23.154"
+    ]
+  ],
+  "open_ports": [
+    [
+      80,
+      "HTTP",
+      ""
+    ],
+    [
+      443,
+      "HTTPS",
+      ""
+    ],
+    [
+      8080,
+      "HTTP-Alt",
+      ""
+    ],
+    [
+      8443,
+      "HTTPS-Alt",
+      ""
+    ]
+  ],
+  "tech_stack": {
+    "Web Server": "Cloudflare",
+    "CDN/Proxy": "Cloudflare"
+  },
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_hsts",
+      "detail": "Missing HSTS header \u2014 SSL stripping risk"
+    },
+    {
+      "severity": "HIGH",
+      "type": "Security Header",
+      "id": "missing_csp",
+      "detail": "Missing CSP header \u2014 Cross-Site Scripting (XSS) mitigation absent"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_xcto",
+      "detail": "Missing X-Content-Type-Options \u2014 MIME sniffing enabled"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_xfo",
+      "detail": "Missing X-Frame-Options \u2014 Clickjacking possible"
+    },
+    {
+      "severity": "LOW",
+      "type": "Security Header",
+      "id": "missing_referrer",
+      "detail": "Missing Referrer-Policy header"
+    },
+    {
+      "severity": "LOW",
+      "type": "Security Header",
+      "id": "missing_permissions",
+      "detail": "Missing Permissions-Policy header"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Info Disclosure",
+      "id": "server_header",
+      "detail": "Server header banner exposed: cloudflare"
+    },
+    {
+      "severity": "INFO",
+      "type": "SSL/TLS",
+      "id": "ssl_modern",
+      "detail": "Modern secure TLS version: TLSv1.3"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "SSL/TLS",
+      "id": "ssl_connection_error",
+      "detail": "SSL inspection connection error: '<' not supported between instances of 'str' and 'int'"
+    }
+  ],
+  "discovered_paths": [],
+  "dns_records": {
+    "A": [],
+    "AAAA": [],
+    "MX": [],
+    "NS": [],
+    "TXT": [],
+    "CNAME": []
+  },
+  "logs": [
+    {
+      "time": "22:16:46",
+      "message": "Starting vulnerability audit for: example.com",
+      "level": "info"
+    },
+    {
+      "time": "22:16:46",
+      "message": "Target successfully resolved: example.com \u2192 104.20.23.154",
+      "level": "success"
+    },
+    {
+      "time": "22:16:46",
+      "message": "Phase 1: Querying certificate transparency logs & DNS records...",
+      "level": "info"
+    },
+    {
+      "time": "22:16:47",
+      "message": "[CertSpotter] Discovered 2 subdomains",
+      "level": "success"
+    },
+    {
+      "time": "22:16:56",
+      "message": "[Wayback] Discovered 0 subdomains",
+      "level": "success"
+    },
+    {
+      "time": "22:16:57",
+      "message": "[crt.sh] Discovered 0 subdomains",
+      "level": "success"
+    },
+    {
+      "time": "22:16:57",
+      "message": "[DNS Brute-force] Verified 1 live subdomains",
+      "level": "success"
+    },
+    {
+      "time": "22:16:57",
+      "message": "Phase 2: Probing standard network ports on host 104.20.23.154...",
+      "level": "info"
+    },
+    {
+      "time": "22:16:59",
+      "message": "[Port Scan] Open port found: 443/tcp (HTTPS)",
+      "level": "success"
+    },
+    {
+      "time": "22:16:59",
+      "message": "[Port Scan] Open port found: 80/tcp (HTTP)",
+      "level": "success"
+    },
+    {
+      "time": "22:17:00",
+      "message": "[Port Scan] Open port found: 8443/tcp (HTTPS-Alt)",
+      "level": "success"
+    },
+    {
+      "time": "22:17:00",
+      "message": "[Port Scan] Open port found: 8080/tcp (HTTP-Alt)",
+      "level": "success"
+    },
+    {
+      "time": "22:17:00",
+      "message": "Phase 3: Inspecting cryptographic protocols and HTTP security headers...",
+      "level": "info"
+    },
+    {
+      "time": "22:17:00",
+      "message": "Phase 4: Scanning for common administrative endpoints and configuration exposures...",
+      "level": "info"
+    },
+    {
+      "time": "22:17:01",
+      "message": "Phase 5: Testing for injection weaknesses (SQLi, XSS, Path Traversal, Host Injection)...",
+      "level": "info"
+    },
+    {
+      "time": "22:17:02",
+      "message": "Phase 6: Analyzing response signatures and framework fingerprints...",
+      "level": "info"
+    },
+    {
+      "time": "22:17:03",
+      "message": "Phase 7: Checking cloud bucket permissions and DNS configuration...",
+      "level": "info"
+    },
+    {
+      "time": "22:17:04",
+      "message": "Generating JSON & HTML security audit reports...",
+      "level": "info"
+    }
+  ],
+  "ip": "104.20.23.154",
+  "critical_count": 0,
+  "high_count": 1,
+  "medium_count": 5,
+  "low_count": 2,
+  "info_count": 1,
+  "duration_seconds": 17.68
+}

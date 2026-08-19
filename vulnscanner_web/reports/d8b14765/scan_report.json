@@ -1,0 +1,2634 @@
+{
+  "scan_id": "d8b14765",
+  "domain": "viet.edu.in",
+  "timestamp": "2026-08-19 22:56:18",
+  "status": "completed",
+  "progress": 100,
+  "current_phase": "Audit Complete",
+  "subdomains": [
+    [
+      "cloud.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "vpn.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "webmail.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "test.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "js.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "database.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "docs.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "auth.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "css.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "dashboard.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "account.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "www.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "api.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "mail.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "img.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "assets.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "staging.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "cdn.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "app.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "demo.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "admin.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "cpanel.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "status.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "support.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "login.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "aws.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "mysql.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "static.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "ftp.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "dev.viet.edu.in",
+      "64.29.17.65"
+    ],
+    [
+      "portal.viet.edu.in",
+      "64.29.17.1"
+    ],
+    [
+      "db.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "redis.viet.edu.in",
+      "216.198.79.1"
+    ],
+    [
+      "blog.viet.edu.in",
+      "216.198.79.65"
+    ],
+    [
+      "ssh.viet.edu.in",
+      "216.198.79.65"
+    ]
+  ],
+  "open_ports": [
+    [
+      80,
+      "HTTP",
+      ""
+    ],
+    [
+      443,
+      "HTTPS",
+      ""
+    ]
+  ],
+  "tech_stack": {
+    "Web Server": "Vercel",
+    "Frontend Library": "Angular"
+  },
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_hsts",
+      "detail": "Missing HSTS header \u2014 SSL stripping risk",
+      "cwe": "CWE-319: Cleartext Transmission of Sensitive Information",
+      "owasp": "A02:2021 \u2013 Cryptographic Failures",
+      "soc_priority": "P3 - Medium",
+      "category": "Transport Layer Security / Headers",
+      "attack_vectors": "\u2022 Man-in-the-Middle (MitM) SSL Stripping: Attackers on the same network (public Wi-Fi, malicious ISP) can downgrade HTTPS requests to plain HTTP.\n\u2022 Credential Sniffing: Intercept cleartext login credentials, session cookies, and sensitive API payloads in transit.",
+      "prevention": "1. Deploy HSTS Header: Add Strict-Transport-Security with at least 1 year duration and include subdomains:\n   - Nginx: add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains; preload\" always;\n   - Apache: Header always set Strict-Transport-Security \"max-age=31536000; includeSubDomains; preload\"\n2. Submit Domain to HSTS Preload List: Submit target to https://hstspreload.org so modern browsers enforce HTTPS automatically.",
+      "soc_recommendation": "Configure reverse proxy / CDN edge to enforce HSTS headers across all hostnames; ensure automatic HTTP to HTTPS 301 redirection."
+    },
+    {
+      "severity": "HIGH",
+      "type": "Security Header",
+      "id": "missing_csp",
+      "detail": "Missing CSP header \u2014 Cross-Site Scripting (XSS) mitigation absent",
+      "cwe": "CWE-1021: Improper Restriction of Rendered UI Layers or Frames",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P2 - High",
+      "category": "Client-Side Defense / Headers",
+      "attack_vectors": "\u2022 Unrestricted XSS Payload Execution: In the absence of CSP, any injected script executes without restriction.\n\u2022 Unauthorized Data Exfiltration: Injected scripts can send sensitive data to arbitrary attacker-controlled remote endpoints.\n\u2022 Unauthorized Resource Loading: Malicious stylesheets, iframes, and fonts can be loaded from external rogue domains.",
+      "prevention": "1. Implement Content-Security-Policy (CSP): Define trusted script and resource sources:\n   - Header: Content-Security-Policy: default-src 'self'; script-src 'self' https://trustedcdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:;\n2. Report-Only Mode for Testing: Test CSP rules using Content-Security-Policy-Report-Only with a report-uri endpoint before enforcing.",
+      "soc_recommendation": "Implement and tune CSP headers at CDN or reverse proxy layer; configure CSP violation reporting endpoint to monitor attack attempts."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_xcto",
+      "detail": "Missing X-Content-Type-Options \u2014 MIME sniffing enabled",
+      "cwe": "CWE-16: Configuration",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "Browser Security / MIME Sniffing",
+      "attack_vectors": "\u2022 MIME-Confusion Attacks: Browsers might override the declared Content-Type header and execute non-executable files (e.g., uploaded avatar image containing script tags) as JavaScript.\n\u2022 Cross-Site Scripting via File Uploads: Uploaded text or image files can be interpreted as HTML/JS.",
+      "prevention": "1. Add X-Content-Type-Options Header:\n   - Nginx: add_header X-Content-Type-Options \"nosniff\" always;\n   - Apache: Header always set X-Content-Type-Options \"nosniff\"",
+      "soc_recommendation": "Enforce nosniff header on all static asset servers and API endpoints."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_xfo",
+      "detail": "Missing X-Frame-Options \u2014 Clickjacking possible",
+      "cwe": "CWE-1021: Improper Restriction of Rendered UI Layers or Frames ('Clickjacking')",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "UI Layer / Clickjacking",
+      "attack_vectors": "\u2022 Clickjacking & UI Redressing: Attackers can embed the target website in a transparent <iframe> on an attacker-controlled page.\n\u2022 Tricked User Actions: Victims believe they are clicking on the attacker's page, but are actually clicking buttons on the embedded target (e.g., 'Delete Account', 'Confirm Payment').",
+      "prevention": "1. Deploy X-Frame-Options Header:\n   - Nginx: add_header X-Frame-Options \"DENY\" always; (or \"SAMEORIGIN\")\n   - Apache: Header always set X-Frame-Options \"DENY\"\n2. Use CSP frame-ancestors: Content-Security-Policy: frame-ancestors 'none'; (or 'self').",
+      "soc_recommendation": "Ensure X-Frame-Options is set to DENY or SAMEORIGIN across all authenticated web portals."
+    },
+    {
+      "severity": "LOW",
+      "type": "Security Header",
+      "id": "missing_referrer",
+      "detail": "Missing Referrer-Policy header",
+      "cwe": "CWE-200: Information Exposure",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "Security Header",
+      "attack_vectors": "Adversaries can utilize this Security Header condition to gather intelligence or manipulate application behavior.",
+      "prevention": "Review component configuration against OWASP security guidelines and apply vendor security patches.",
+      "soc_recommendation": "Review application security posture and verify proper defense-in-depth controls."
+    },
+    {
+      "severity": "LOW",
+      "type": "Security Header",
+      "id": "missing_permissions",
+      "detail": "Missing Permissions-Policy header",
+      "cwe": "CWE-200: Information Exposure",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "Security Header",
+      "attack_vectors": "Adversaries can utilize this Security Header condition to gather intelligence or manipulate application behavior.",
+      "prevention": "Review component configuration against OWASP security guidelines and apply vendor security patches.",
+      "soc_recommendation": "Review application security posture and verify proper defense-in-depth controls."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Info Disclosure",
+      "id": "server_header",
+      "detail": "Server header banner exposed: Vercel",
+      "cwe": "CWE-200: Exposure of Sensitive Information to an Unauthorized Actor",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P4 - Low / Hardening",
+      "category": "Reconnaissance / Information Disclosure",
+      "attack_vectors": "\u2022 Targeted Exploit Matching: Disclosing exact web server software and version numbers (e.g., Apache 2.4.49, Nginx 1.14.0) allows attackers to look up known CVEs and deploy targeted exploit payloads.",
+      "prevention": "1. Suppress Server Banners:\n   - Nginx: server_tokens off;\n   - Apache: ServerTokens Prod; ServerSignature Off\n   - PHP: expose_php = Off",
+      "soc_recommendation": "Disable version disclosure in web server configuration files."
+    },
+    {
+      "severity": "INFO",
+      "type": "SSL/TLS",
+      "id": "ssl_modern",
+      "detail": "Modern secure TLS version: TLSv1.3",
+      "cwe": "CWE-200: Information Exposure",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "SSL/TLS",
+      "attack_vectors": "Adversaries can utilize this SSL/TLS condition to gather intelligence or manipulate application behavior.",
+      "prevention": "Review component configuration against OWASP security guidelines and apply vendor security patches.",
+      "soc_recommendation": "Review application security posture and verify proper defense-in-depth controls."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "SSL/TLS",
+      "id": "ssl_connection_error",
+      "detail": "SSL inspection error: '<' not supported between instances of 'str' and 'int'",
+      "cwe": "CWE-16: Configuration",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "SSL/TLS",
+      "attack_vectors": "Adversaries can utilize this SSL/TLS condition to gather intelligence or manipulate application behavior.",
+      "prevention": "Review component configuration against OWASP security guidelines and apply vendor security patches.",
+      "soc_recommendation": "Review application security posture and verify proper defense-in-depth controls."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?id=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?q=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?file=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?page=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?name=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?url=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?dir=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?cat=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?include=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?path=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?host=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?next=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?redirect=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in?template=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in/index.php?id=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in/index.php?q=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in/index.php?file=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in/index.php?page=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in/index.php?name=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in/index.php?url=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in/index.php?cat=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in/index.php?dir=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in/index.php?include=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in/index.php?host=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in/index.php?path=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in/index.php?next=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in/index.php?redirect=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://viet.edu.in/index.php?template=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Open Redirect",
+      "id": "open_redirect",
+      "url": "https://viet.edu.in?url=https://example.com",
+      "detail": "Unvalidated Open Redirect: Parameter 'url' redirects to arbitrary external URL 'https://www.viet.edu.in/?url=https://example.com'",
+      "cwe": "CWE-601: URL Redirection to Untrusted Site ('Open Redirect')",
+      "owasp": "A01:2021 \u2013 Broken Access Control",
+      "soc_priority": "P3 - Medium",
+      "category": "Authentication / Open Redirect",
+      "attack_vectors": "\u2022 Spear Phishing & Credential Harvesters: Attackers craft phishing links with the legitimate domain name (e.g., https://trusted.com/login?redirect=https://evil.com) to deceive victims into entering credentials on rogue clones.\n\u2022 OAuth Token Theft: Bypasses OAuth redirect_uri validation to leak authentication codes to external attacker servers.",
+      "prevention": "1. Use Relative URLs: Force redirect destinations to start with a single forward slash ('/page') and disallow double slashes ('//').\n2. Destination Whitelisting: Validate full URLs against an explicit whitelist of trusted internal domain names before redirecting.",
+      "soc_recommendation": "Review parameter validation for redirect endpoints; ensure WAF blocks off-domain redirection targets."
+    }
+  ],
+  "discovered_paths": [
+    [
+      403,
+      33820,
+      "https://viet.edu.in/config.php",
+      "Forbidden"
+    ],
+    [
+      403,
+      33820,
+      "https://viet.edu.in/graphql",
+      "Forbidden"
+    ],
+    [
+      403,
+      33820,
+      "https://viet.edu.in/.well-known/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33820,
+      "https://viet.edu.in/files",
+      "Forbidden"
+    ],
+    [
+      403,
+      33820,
+      "https://viet.edu.in/index.php?page=",
+      "Forbidden"
+    ],
+    [
+      403,
+      33820,
+      "https://viet.edu.in/demo",
+      "Forbidden"
+    ],
+    [
+      403,
+      33820,
+      "https://viet.edu.in/proxy",
+      "Forbidden"
+    ],
+    [
+      403,
+      33821,
+      "https://viet.edu.in/backend",
+      "Forbidden"
+    ],
+    [
+      403,
+      33821,
+      "https://viet.edu.in/.env.example",
+      "Forbidden"
+    ],
+    [
+      403,
+      33821,
+      "https://viet.edu.in/wp-config.php",
+      "Forbidden"
+    ],
+    [
+      403,
+      33821,
+      "https://viet.edu.in/swaggerui",
+      "Forbidden"
+    ],
+    [
+      403,
+      33821,
+      "https://viet.edu.in/docker-compose.yml",
+      "Forbidden"
+    ],
+    [
+      403,
+      33821,
+      "https://viet.edu.in/actuator/beans",
+      "Forbidden"
+    ],
+    [
+      403,
+      33821,
+      "https://viet.edu.in/uploads",
+      "Forbidden"
+    ],
+    [
+      403,
+      33821,
+      "https://viet.edu.in/user",
+      "Forbidden"
+    ],
+    [
+      403,
+      33821,
+      "https://viet.edu.in/error",
+      "Forbidden"
+    ],
+    [
+      403,
+      33821,
+      "https://viet.edu.in/index.php?file=",
+      "Forbidden"
+    ],
+    [
+      403,
+      33821,
+      "https://viet.edu.in/v2",
+      "Forbidden"
+    ],
+    [
+      403,
+      33821,
+      "https://viet.edu.in/prod",
+      "Forbidden"
+    ],
+    [
+      403,
+      33821,
+      "https://viet.edu.in/metrics",
+      "Forbidden"
+    ],
+    [
+      403,
+      33821,
+      "https://viet.edu.in/sso",
+      "Forbidden"
+    ],
+    [
+      403,
+      33821,
+      "https://viet.edu.in/help",
+      "Forbidden"
+    ],
+    [
+      403,
+      33822,
+      "https://viet.edu.in/administrator",
+      "Forbidden"
+    ],
+    [
+      403,
+      33822,
+      "https://viet.edu.in/admin/panel",
+      "Forbidden"
+    ],
+    [
+      403,
+      33822,
+      "https://viet.edu.in/settings/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33822,
+      "https://viet.edu.in/test/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33822,
+      "https://viet.edu.in/kubernetes/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33822,
+      "https://viet.edu.in/register",
+      "Forbidden"
+    ],
+    [
+      403,
+      33822,
+      "https://viet.edu.in/dump",
+      "Forbidden"
+    ],
+    [
+      403,
+      33822,
+      "https://viet.edu.in/graphql?query={__schema{types{name}}}",
+      "Forbidden"
+    ],
+    [
+      403,
+      33822,
+      "https://viet.edu.in/public",
+      "Forbidden"
+    ],
+    [
+      403,
+      33822,
+      "https://viet.edu.in/debug/default/view",
+      "Forbidden"
+    ],
+    [
+      403,
+      33822,
+      "https://viet.edu.in/session",
+      "Forbidden"
+    ],
+    [
+      403,
+      33822,
+      "https://viet.edu.in/version",
+      "Forbidden"
+    ],
+    [
+      403,
+      33824,
+      "https://viet.edu.in/.git/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33824,
+      "https://viet.edu.in/.env",
+      "Forbidden"
+    ],
+    [
+      403,
+      33824,
+      "https://viet.edu.in/server-status",
+      "Forbidden"
+    ],
+    [
+      403,
+      33824,
+      "https://viet.edu.in/api/v2/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33824,
+      "https://viet.edu.in/Dockerfile",
+      "Forbidden"
+    ],
+    [
+      403,
+      33824,
+      "https://viet.edu.in/forgot-password",
+      "Forbidden"
+    ],
+    [
+      403,
+      33824,
+      "https://viet.edu.in/export",
+      "Forbidden"
+    ],
+    [
+      403,
+      33824,
+      "https://viet.edu.in/actuator/health",
+      "Forbidden"
+    ],
+    [
+      403,
+      33824,
+      "https://viet.edu.in/dashboard",
+      "Forbidden"
+    ],
+    [
+      403,
+      33824,
+      "https://viet.edu.in/beta",
+      "Forbidden"
+    ],
+    [
+      403,
+      33824,
+      "https://viet.edu.in/secure",
+      "Forbidden"
+    ],
+    [
+      403,
+      33824,
+      "https://viet.edu.in/relay",
+      "Forbidden"
+    ],
+    [
+      403,
+      33824,
+      "https://viet.edu.in/contact",
+      "Forbidden"
+    ],
+    [
+      403,
+      33828,
+      "https://viet.edu.in/.git/HEAD",
+      "Forbidden"
+    ],
+    [
+      403,
+      33828,
+      "https://viet.edu.in/info.php",
+      "Forbidden"
+    ],
+    [
+      403,
+      33828,
+      "https://viet.edu.in/.kube/config",
+      "Forbidden"
+    ],
+    [
+      403,
+      33828,
+      "https://viet.edu.in/login",
+      "Forbidden"
+    ],
+    [
+      403,
+      33828,
+      "https://viet.edu.in/backups",
+      "Forbidden"
+    ],
+    [
+      403,
+      33828,
+      "https://viet.edu.in/?next=",
+      "Forbidden"
+    ],
+    [
+      403,
+      33828,
+      "https://viet.edu.in/external",
+      "Forbidden"
+    ],
+    [
+      403,
+      33828,
+      "https://viet.edu.in/connect",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/management",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/.svn/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/api/v1/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/api/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/debug/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/actuator",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/profile",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/assets",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/tmp",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/?url=",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/portal",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/production",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/health",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/oauth",
+      "Forbidden"
+    ],
+    [
+      403,
+      33830,
+      "https://viet.edu.in/info",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/plesk",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/joomla/administrator",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/drupal/admin",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/test.php",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/swagger.json",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/swagger-ui",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/jenkins/login",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/console/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/actuator/mappings",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/account",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/download",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/file",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/cache",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/logs",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/phpPgAdmin",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/api",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/v1",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/alpha",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/ping",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/search",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/webhook",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/hello",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/faq",
+      "Forbidden"
+    ],
+    [
+      403,
+      33831,
+      "https://viet.edu.in/docs",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/admin",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/install/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/aws/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/crossdomain.xml",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/backup",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/?name={{7*7}}",
+      "Forbidden"
+    ],
+    [
+      403,
+      33832,
+      "https://viet.edu.in/bridge",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/manager",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/.ds_store",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/setup/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/api/v3/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/s3/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/actuator/info",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/public",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/?redirect=",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/development",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/logout",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/openid",
+      "Forbidden"
+    ],
+    [
+      403,
+      33835,
+      "https://viet.edu.in/healthz",
+      "Forbidden"
+    ],
+    [
+      403,
+      33836,
+      "https://viet.edu.in/.svn/entries",
+      "Forbidden"
+    ],
+    [
+      403,
+      33836,
+      "https://viet.edu.in/openapi.json",
+      "Forbidden"
+    ],
+    [
+      403,
+      33836,
+      "https://viet.edu.in/whitelabel/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33836,
+      "https://viet.edu.in/downloads",
+      "Forbidden"
+    ],
+    [
+      403,
+      33836,
+      "https://viet.edu.in/adminer",
+      "Forbidden"
+    ],
+    [
+      403,
+      33837,
+      "https://viet.edu.in/cpanel",
+      "Forbidden"
+    ],
+    [
+      403,
+      33837,
+      "https://viet.edu.in/wp-admin",
+      "Forbidden"
+    ],
+    [
+      403,
+      33837,
+      "https://viet.edu.in/phpinfo.php",
+      "Forbidden"
+    ],
+    [
+      403,
+      33837,
+      "https://viet.edu.in/server-info",
+      "Forbidden"
+    ],
+    [
+      403,
+      33837,
+      "https://viet.edu.in/kubeconfig",
+      "Forbidden"
+    ],
+    [
+      403,
+      33837,
+      "https://viet.edu.in/jenkins/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33837,
+      "https://viet.edu.in/reset-password",
+      "Forbidden"
+    ],
+    [
+      403,
+      33837,
+      "https://viet.edu.in/users",
+      "Forbidden"
+    ],
+    [
+      403,
+      33837,
+      "https://viet.edu.in/temp",
+      "Forbidden"
+    ],
+    [
+      403,
+      33837,
+      "https://viet.edu.in/phpmyadmin",
+      "Forbidden"
+    ],
+    [
+      403,
+      33837,
+      "https://viet.edu.in/app",
+      "Forbidden"
+    ],
+    [
+      403,
+      33837,
+      "https://viet.edu.in/v3",
+      "Forbidden"
+    ],
+    [
+      403,
+      33837,
+      "https://viet.edu.in/status",
+      "Forbidden"
+    ],
+    [
+      403,
+      33837,
+      "https://viet.edu.in/query",
+      "Forbidden"
+    ],
+    [
+      403,
+      33837,
+      "https://viet.edu.in/about",
+      "Forbidden"
+    ],
+    [
+      403,
+      33838,
+      "https://viet.edu.in/admin/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33838,
+      "https://viet.edu.in/configuration.php",
+      "Forbidden"
+    ],
+    [
+      403,
+      33838,
+      "https://viet.edu.in/.aws/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33838,
+      "https://viet.edu.in/sitemap.xml",
+      "Forbidden"
+    ],
+    [
+      403,
+      33838,
+      "https://viet.edu.in/monitor",
+      "Forbidden"
+    ],
+    [
+      403,
+      33838,
+      "https://viet.edu.in/readyz",
+      "Forbidden"
+    ],
+    [
+      403,
+      33840,
+      "https://viet.edu.in/admin/login",
+      "Forbidden"
+    ],
+    [
+      403,
+      33840,
+      "https://viet.edu.in/config.xml",
+      "Forbidden"
+    ],
+    [
+      403,
+      33840,
+      "https://viet.edu.in/config/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33840,
+      "https://viet.edu.in/wp-config.bak",
+      "Forbidden"
+    ],
+    [
+      403,
+      33840,
+      "https://viet.edu.in/api-docs",
+      "Forbidden"
+    ],
+    [
+      403,
+      33840,
+      "https://viet.edu.in/graphiql",
+      "Forbidden"
+    ],
+    [
+      403,
+      33840,
+      "https://viet.edu.in/security.txt",
+      "Forbidden"
+    ],
+    [
+      403,
+      33840,
+      "https://viet.edu.in/static",
+      "Forbidden"
+    ],
+    [
+      403,
+      33840,
+      "https://viet.edu.in/.well-known/security.txt",
+      "Forbidden"
+    ],
+    [
+      403,
+      33840,
+      "https://viet.edu.in/index.php?path=",
+      "Forbidden"
+    ],
+    [
+      403,
+      33840,
+      "https://viet.edu.in/?callback=",
+      "Forbidden"
+    ],
+    [
+      403,
+      33840,
+      "https://viet.edu.in/robots.txt",
+      "Forbidden"
+    ],
+    [
+      403,
+      33840,
+      "https://viet.edu.in/internal",
+      "Forbidden"
+    ],
+    [
+      403,
+      33840,
+      "https://viet.edu.in/private",
+      "Forbidden"
+    ],
+    [
+      403,
+      33840,
+      "https://viet.edu.in/oauth2",
+      "Forbidden"
+    ],
+    [
+      403,
+      33840,
+      "https://viet.edu.in/gateway",
+      "Forbidden"
+    ],
+    [
+      403,
+      33840,
+      "https://viet.edu.in/sessions",
+      "Forbidden"
+    ],
+    [
+      403,
+      33841,
+      "https://viet.edu.in/.git/config",
+      "Forbidden"
+    ],
+    [
+      403,
+      33841,
+      "https://viet.edu.in/installation/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33841,
+      "https://viet.edu.in/bucket/",
+      "Forbidden"
+    ],
+    [
+      403,
+      33841,
+      "https://viet.edu.in/upload",
+      "Forbidden"
+    ],
+    [
+      403,
+      33841,
+      "https://viet.edu.in/log",
+      "Forbidden"
+    ],
+    [
+      403,
+      33841,
+      "https://viet.edu.in/dev",
+      "Forbidden"
+    ],
+    [
+      403,
+      33841,
+      "https://viet.edu.in/callback",
+      "Forbidden"
+    ],
+    [
+      403,
+      33841,
+      "https://viet.edu.in/healthcheck",
+      "Forbidden"
+    ],
+    [
+      403,
+      33848,
+      "https://viet.edu.in/whm",
+      "Forbidden"
+    ],
+    [
+      403,
+      33848,
+      "https://viet.edu.in/swagger",
+      "Forbidden"
+    ],
+    [
+      403,
+      33848,
+      "https://viet.edu.in/actuator/env",
+      "Forbidden"
+    ],
+    [
+      403,
+      33848,
+      "https://viet.edu.in/staging",
+      "Forbidden"
+    ],
+    [
+      403,
+      33848,
+      "https://viet.edu.in/token",
+      "Forbidden"
+    ]
+  ],
+  "dns_records": {
+    "A": [],
+    "AAAA": [],
+    "MX": [],
+    "NS": [],
+    "TXT": [],
+    "CNAME": []
+  },
+  "logs": [
+    {
+      "time": "22:56:18",
+      "message": "Starting Mickey.AI vulnerability audit for: viet.edu.in",
+      "level": "info"
+    },
+    {
+      "time": "22:56:18",
+      "message": "Target successfully resolved: viet.edu.in \u2192 216.198.79.1",
+      "level": "success"
+    },
+    {
+      "time": "22:56:18",
+      "message": "Phase 1: Querying certificate transparency logs & DNS records in parallel...",
+      "level": "info"
+    },
+    {
+      "time": "22:56:18",
+      "message": "[DNS Brute-force] Verified 35 active subdomains",
+      "level": "success"
+    },
+    {
+      "time": "22:56:21",
+      "message": "Phase 2: High-speed TCP socket probing on host 216.198.79.1...",
+      "level": "info"
+    },
+    {
+      "time": "22:56:21",
+      "message": "[Port Scan] Open port: 80/tcp (HTTP)",
+      "level": "success"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Port Scan] Open port: 443/tcp (HTTPS)",
+      "level": "success"
+    },
+    {
+      "time": "22:56:22",
+      "message": "Phase 3: Inspecting cryptographic protocols and HTTP security headers...",
+      "level": "info"
+    },
+    {
+      "time": "22:56:22",
+      "message": "Phase 4: Scanning for common administrative endpoints and configuration exposures...",
+      "level": "info"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/admin/ (33838 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/administrator (33822 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/manager (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/admin (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/.git/config (33841 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/backend (33821 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/admin/login (33840 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/cpanel (33837 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/.git/HEAD (33828 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/plesk (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/admin/panel (33822 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/.git/ (33824 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/wp-admin (33837 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/management (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/.svn/ (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/.env (33824 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/.ds_store (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/whm (33848 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/joomla/administrator (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/drupal/admin (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/.env.example (33821 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/config.xml (33840 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/.svn/entries (33836 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/config.php (33820 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/config/ (33840 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/configuration.php (33838 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/install/ (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/setup/ (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/installation/ (33841 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/wp-config.php (33821 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/server-status (33824 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/settings/ (33822 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/info.php (33828 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/phpinfo.php (33837 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/server-info (33837 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/test.php (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/api/v1/ (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/test/ (33822 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/api/ (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:22",
+      "message": "[Endpoint] [403] https://viet.edu.in/api/v2/ (33824 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/api/v3/ (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/swagger (33848 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/swaggerui (33821 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/swagger.json (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/swagger-ui (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/openapi.json (33836 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/graphql (33820 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/wp-config.bak (33840 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/api-docs (33840 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/graphiql (33840 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/.aws/ (33838 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/aws/ (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/.kube/config (33828 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/s3/ (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/kubernetes/ (33822 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/Dockerfile (33824 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/kubeconfig (33837 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/debug/ (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/jenkins/login (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/docker-compose.yml (33821 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/jenkins/ (33837 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/bucket/ (33841 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/actuator/beans (33821 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/console/ (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/whitelabel/ (33836 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/actuator/mappings (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/.well-known/ (33820 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/actuator (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/security.txt (33840 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/actuator/info (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/crossdomain.xml (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/login (33828 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/register (33822 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/forgot-password (33824 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/profile (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/reset-password (33837 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/account (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/upload (33841 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/download (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/uploads (33821 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/users (33837 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/file (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/downloads (33836 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/files (33820 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/user (33821 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/static (33840 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/assets (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/public (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/backups (33828 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/.well-known/security.txt (33840 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/backup (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/dump (33822 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/export (33824 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/tmp (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/temp (33837 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/cache (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/logs (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/error (33821 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/phpmyadmin (33837 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/actuator/health (33824 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/phpPgAdmin (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/index.php?page= (33820 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/log (33841 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/actuator/env (33848 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/index.php?file= (33821 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/?url= (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/?redirect= (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/index.php?path= (33840 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/?next= (33828 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/graphql?query={__schema{types{name}}} (33822 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/?callback= (33840 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/dashboard (33824 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/portal (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/app (33837 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/sitemap.xml (33838 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/v2 (33821 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/api (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/v1 (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/v3 (33837 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/alpha (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/dev (33841 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/demo (33820 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/robots.txt (33840 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/?name={{7*7}} (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/beta (33824 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/prod (33821 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/production (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/internal (33840 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/development (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/external (33828 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/staging (33848 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/public (33822 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/private (33840 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/debug/default/view (33822 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/health (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/status (33837 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/secure (33824 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/metrics (33821 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/ping (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/search (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/webhook (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/callback (33841 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/logout (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/monitor (33838 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/bridge (33832 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/proxy (33820 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/sso (33821 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/relay (33824 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/oauth (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/oauth2 (33840 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/connect (33828 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/gateway (33840 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/openid (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/query (33837 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/session (33822 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/token (33848 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/sessions (33840 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/version (33822 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/info (33830 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/contact (33824 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/help (33821 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/about (33837 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/hello (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/faq (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/docs (33831 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/healthcheck (33841 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/readyz (33838 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/healthz (33835 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "[Endpoint] [403] https://viet.edu.in/adminer (33836 bytes)",
+      "level": "warning"
+    },
+    {
+      "time": "22:56:23",
+      "message": "Phase 5: Concurrently testing for injection weaknesses (SQLi, XSS, Command Injection, LFI, SSRF)...",
+      "level": "info"
+    },
+    {
+      "time": "22:56:30",
+      "message": "Phase 6: Analyzing response signatures and framework fingerprints...",
+      "level": "info"
+    },
+    {
+      "time": "22:56:30",
+      "message": "Phase 7: Auditing public cloud storage buckets, DNS posture, and email security...",
+      "level": "info"
+    },
+    {
+      "time": "22:56:31",
+      "message": "Generating Mickey.AI JSON & HTML security audit reports...",
+      "level": "info"
+    }
+  ],
+  "ip": "216.198.79.1",
+  "critical_count": 28,
+  "high_count": 1,
+  "medium_count": 6,
+  "low_count": 2,
+  "info_count": 1,
+  "duration_seconds": 13.33
+}

@@ -1,0 +1,2233 @@
+{
+  "scan_id": "e781b474",
+  "domain": "mickeyy.in",
+  "timestamp": "2026-08-19 23:20:10",
+  "status": "completed",
+  "progress": 100,
+  "current_phase": "Audit Complete",
+  "subdomains": [
+    [
+      "portal.mickeyy.in",
+      "64.29.17.1"
+    ],
+    [
+      "dev.mickeyy.in",
+      "64.29.17.65"
+    ],
+    [
+      "redis.mickeyy.in",
+      "216.198.79.65"
+    ],
+    [
+      "ssh.mickeyy.in",
+      "216.198.79.65"
+    ],
+    [
+      "admin.mickeyy.in",
+      "64.29.17.65"
+    ],
+    [
+      "account.mickeyy.in",
+      "216.198.79.1"
+    ],
+    [
+      "login.mickeyy.in",
+      "216.198.79.1"
+    ],
+    [
+      "mysql.mickeyy.in",
+      "216.198.79.65"
+    ],
+    [
+      "auth.mickeyy.in",
+      "64.29.17.1"
+    ],
+    [
+      "demo.mickeyy.in",
+      "64.29.17.65"
+    ],
+    [
+      "webmail.mickeyy.in",
+      "64.29.17.65"
+    ],
+    [
+      "api.mickeyy.in",
+      "216.198.79.65"
+    ],
+    [
+      "app.mickeyy.in",
+      "216.198.79.65"
+    ],
+    [
+      "database.mickeyy.in",
+      "64.29.17.1"
+    ],
+    [
+      "cpanel.mickeyy.in",
+      "64.29.17.65"
+    ],
+    [
+      "static.mickeyy.in",
+      "64.29.17.1"
+    ],
+    [
+      "status.mickeyy.in",
+      "216.198.79.65"
+    ],
+    [
+      "aws.mickeyy.in",
+      "216.198.79.1"
+    ],
+    [
+      "staging.mickeyy.in",
+      "64.29.17.65"
+    ],
+    [
+      "css.mickeyy.in",
+      "216.198.79.65"
+    ],
+    [
+      "cloud.mickeyy.in",
+      "216.198.79.1"
+    ],
+    [
+      "test.mickeyy.in",
+      "216.198.79.1"
+    ],
+    [
+      "assets.mickeyy.in",
+      "216.198.79.65"
+    ],
+    [
+      "blog.mickeyy.in",
+      "64.29.17.65"
+    ],
+    [
+      "db.mickeyy.in",
+      "216.198.79.1"
+    ],
+    [
+      "js.mickeyy.in",
+      "216.198.79.65"
+    ],
+    [
+      "www.mickeyy.in",
+      "64.29.17.1"
+    ],
+    [
+      "vpn.mickeyy.in",
+      "216.198.79.1"
+    ],
+    [
+      "support.mickeyy.in",
+      "216.198.79.65"
+    ],
+    [
+      "ftp.mickeyy.in",
+      "216.198.79.65"
+    ],
+    [
+      "docs.mickeyy.in",
+      "216.198.79.65"
+    ],
+    [
+      "mail.mickeyy.in",
+      "216.198.79.1"
+    ],
+    [
+      "cdn.mickeyy.in",
+      "64.29.17.65"
+    ],
+    [
+      "img.mickeyy.in",
+      "216.198.79.1"
+    ],
+    [
+      "dashboard.mickeyy.in",
+      "216.198.79.65"
+    ]
+  ],
+  "open_ports": [
+    [
+      80,
+      "HTTP",
+      ""
+    ],
+    [
+      443,
+      "HTTPS",
+      ""
+    ]
+  ],
+  "tech_stack": {
+    "Web Server": "Vercel",
+    "Frontend Library": "Angular"
+  },
+  "findings": [
+    {
+      "severity": "HIGH",
+      "type": "Security Header",
+      "id": "missing_csp",
+      "detail": "Missing CSP header \u2014 Cross-Site Scripting (XSS) mitigation absent",
+      "cwe": "CWE-1021: Improper Restriction of Rendered UI Layers or Frames",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P2 - High",
+      "category": "Client-Side Defense / Headers",
+      "attack_vectors": "\u2022 Unrestricted XSS Payload Execution: In the absence of CSP, any injected script executes without restriction.\n\u2022 Unauthorized Data Exfiltration: Injected scripts can send sensitive data to arbitrary attacker-controlled remote endpoints.\n\u2022 Unauthorized Resource Loading: Malicious stylesheets, iframes, and fonts can be loaded from external rogue domains.",
+      "prevention": "1. Implement Content-Security-Policy (CSP): Define trusted script and resource sources:\n   - Header: Content-Security-Policy: default-src 'self'; script-src 'self' https://trustedcdn.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:;\n2. Report-Only Mode for Testing: Test CSP rules using Content-Security-Policy-Report-Only with a report-uri endpoint before enforcing.",
+      "soc_recommendation": "Implement and tune CSP headers at CDN or reverse proxy layer; configure CSP violation reporting endpoint to monitor attack attempts."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_xcto",
+      "detail": "Missing X-Content-Type-Options \u2014 MIME sniffing enabled",
+      "cwe": "CWE-16: Configuration",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "Browser Security / MIME Sniffing",
+      "attack_vectors": "\u2022 MIME-Confusion Attacks: Browsers might override the declared Content-Type header and execute non-executable files (e.g., uploaded avatar image containing script tags) as JavaScript.\n\u2022 Cross-Site Scripting via File Uploads: Uploaded text or image files can be interpreted as HTML/JS.",
+      "prevention": "1. Add X-Content-Type-Options Header:\n   - Nginx: add_header X-Content-Type-Options \"nosniff\" always;\n   - Apache: Header always set X-Content-Type-Options \"nosniff\"",
+      "soc_recommendation": "Enforce nosniff header on all static asset servers and API endpoints."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_xfo",
+      "detail": "Missing X-Frame-Options \u2014 Clickjacking possible",
+      "cwe": "CWE-1021: Improper Restriction of Rendered UI Layers or Frames ('Clickjacking')",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "UI Layer / Clickjacking",
+      "attack_vectors": "\u2022 Clickjacking & UI Redressing: Attackers can embed the target website in a transparent <iframe> on an attacker-controlled page.\n\u2022 Tricked User Actions: Victims believe they are clicking on the attacker's page, but are actually clicking buttons on the embedded target (e.g., 'Delete Account', 'Confirm Payment').",
+      "prevention": "1. Deploy X-Frame-Options Header:\n   - Nginx: add_header X-Frame-Options \"DENY\" always; (or \"SAMEORIGIN\")\n   - Apache: Header always set X-Frame-Options \"DENY\"\n2. Use CSP frame-ancestors: Content-Security-Policy: frame-ancestors 'none'; (or 'self').",
+      "soc_recommendation": "Ensure X-Frame-Options is set to DENY or SAMEORIGIN across all authenticated web portals."
+    },
+    {
+      "severity": "LOW",
+      "type": "Security Header",
+      "id": "missing_referrer",
+      "detail": "Missing Referrer-Policy header",
+      "cwe": "CWE-200: Information Exposure",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "Security Header",
+      "attack_vectors": "Adversaries can utilize this Security Header condition to gather intelligence or manipulate application behavior.",
+      "prevention": "Review component configuration against OWASP security guidelines and apply vendor security patches.",
+      "soc_recommendation": "Review application security posture and verify proper defense-in-depth controls."
+    },
+    {
+      "severity": "LOW",
+      "type": "Security Header",
+      "id": "missing_permissions",
+      "detail": "Missing Permissions-Policy header",
+      "cwe": "CWE-200: Information Exposure",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "Security Header",
+      "attack_vectors": "Adversaries can utilize this Security Header condition to gather intelligence or manipulate application behavior.",
+      "prevention": "Review component configuration against OWASP security guidelines and apply vendor security patches.",
+      "soc_recommendation": "Review application security posture and verify proper defense-in-depth controls."
+    },
+    {
+      "severity": "LOW",
+      "type": "Security Header",
+      "id": "hsts_no_sub",
+      "detail": "HSTS missing includeSubDomains directive",
+      "cwe": "CWE-200: Information Exposure",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "Security Header",
+      "attack_vectors": "Adversaries can utilize this Security Header condition to gather intelligence or manipulate application behavior.",
+      "prevention": "Review component configuration against OWASP security guidelines and apply vendor security patches.",
+      "soc_recommendation": "Review application security posture and verify proper defense-in-depth controls."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Info Disclosure",
+      "id": "server_header",
+      "detail": "Server header banner exposed: Vercel",
+      "cwe": "CWE-200: Exposure of Sensitive Information to an Unauthorized Actor",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P4 - Low / Hardening",
+      "category": "Reconnaissance / Information Disclosure",
+      "attack_vectors": "\u2022 Targeted Exploit Matching: Disclosing exact web server software and version numbers (e.g., Apache 2.4.49, Nginx 1.14.0) allows attackers to look up known CVEs and deploy targeted exploit payloads.",
+      "prevention": "1. Suppress Server Banners:\n   - Nginx: server_tokens off;\n   - Apache: ServerTokens Prod; ServerSignature Off\n   - PHP: expose_php = Off",
+      "soc_recommendation": "Disable version disclosure in web server configuration files."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "CORS",
+      "id": "cors_wildcard",
+      "detail": "Wildcard CORS origin (*) configured",
+      "cwe": "CWE-942: Permissive Cross-Domain Policy with Untrusted Domains",
+      "owasp": "A01:2021 \u2013 Broken Access Control",
+      "soc_priority": "P3 - Medium",
+      "category": "Cross-Origin Security / CORS",
+      "attack_vectors": "\u2022 Cross-Origin Data Harvesting: Any malicious website visited by an authenticated victim can make cross-origin AJAX requests and read sensitive API response payloads.",
+      "prevention": "1. Restrict CORS Allowed Origins: Explicitly validate the Origin header against a strict whitelist of approved front-end domains instead of reflecting '*' or 'null'.",
+      "soc_recommendation": "Review CORS origin validation logic in backend API gateways and remove wildcard policies on authenticated endpoints."
+    },
+    {
+      "severity": "INFO",
+      "type": "SSL/TLS",
+      "id": "ssl_modern",
+      "detail": "Modern secure TLS version: TLSv1.3",
+      "cwe": "CWE-200: Information Exposure",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "SSL/TLS",
+      "attack_vectors": "Adversaries can utilize this SSL/TLS condition to gather intelligence or manipulate application behavior.",
+      "prevention": "Review component configuration against OWASP security guidelines and apply vendor security patches.",
+      "soc_recommendation": "Review application security posture and verify proper defense-in-depth controls."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "SSL/TLS",
+      "id": "ssl_connection_error",
+      "detail": "SSL inspection error: '<' not supported between instances of 'str' and 'int'",
+      "cwe": "CWE-16: Configuration",
+      "owasp": "A05:2021 \u2013 Security Misconfiguration",
+      "soc_priority": "P3 - Medium",
+      "category": "SSL/TLS",
+      "attack_vectors": "Adversaries can utilize this SSL/TLS condition to gather intelligence or manipulate application behavior.",
+      "prevention": "Review component configuration against OWASP security guidelines and apply vendor security patches.",
+      "soc_recommendation": "Review application security posture and verify proper defense-in-depth controls."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://mickeyy.in?redirect=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "CRITICAL",
+      "type": "SSTI",
+      "id": "ssti",
+      "url": "https://mickeyy.in?template=%7B%7B7%2A7%7D%7D",
+      "detail": "SSTI: {{7*7}} evaluated to 49",
+      "cwe": "CWE-1336: Improper Neutralization of Special Elements Used in a Template Engine",
+      "owasp": "A03:2021 \u2013 Injection",
+      "soc_priority": "P1 - Critical Urgent",
+      "category": "Server-Side Injection / SSTI",
+      "attack_vectors": "\u2022 Remote Code Execution (RCE): Attackers can break out of the template sandbox (Jinja2, Twig, Freemarker, Thymeleaf) and execute system commands.\n\u2022 Server Compromise: Read server environment variables, configuration files, and database passwords directly from the runtime context.\n\u2022 Lateral Movement: Use compromised web application node as a pivot into internal network segments.",
+      "prevention": "1. Avoid User Input in Template Strings: Never concatenate untrusted input into template definition strings (e.g., render_template_string(f'Hello {user}')).\n2. Pass Variables into Context: Always pass user input as template variables: render_template('hello.html', user=user_input).\n3. Sandboxed Execution: Use restricted template environments (e.g., Jinja2 SandboxedEnvironment) and disable dangerous builtins.",
+      "soc_recommendation": "Isolate the compromised application container; audit template engine configurations; check for unexpected child processes spawned by web server."
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Open Redirect",
+      "id": "open_redirect",
+      "url": "https://mickeyy.in?url=https://example.com",
+      "detail": "Unvalidated Open Redirect: Parameter 'url' redirects to arbitrary external URL 'https://www.mickeyy.in/?url=https://example.com'",
+      "cwe": "CWE-601: URL Redirection to Untrusted Site ('Open Redirect')",
+      "owasp": "A01:2021 \u2013 Broken Access Control",
+      "soc_priority": "P3 - Medium",
+      "category": "Authentication / Open Redirect",
+      "attack_vectors": "\u2022 Spear Phishing & Credential Harvesters: Attackers craft phishing links with the legitimate domain name (e.g., https://trusted.com/login?redirect=https://evil.com) to deceive victims into entering credentials on rogue clones.\n\u2022 OAuth Token Theft: Bypasses OAuth redirect_uri validation to leak authentication codes to external attacker servers.",
+      "prevention": "1. Use Relative URLs: Force redirect destinations to start with a single forward slash ('/page') and disallow double slashes ('//').\n2. Destination Whitelisting: Validate full URLs against an explicit whitelist of trusted internal domain names before redirecting.",
+      "soc_recommendation": "Review parameter validation for redirect endpoints; ensure WAF blocks off-domain redirection targets."
+    }
+  ],
+  "discovered_paths": [
+    [
+      200,
+      3140,
+      "https://mickeyy.in/joomla/administrator",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/configuration.php",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/whm",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/.svn/entries",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/wp-admin",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/wp-config.bak",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/admin/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/server-info",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/plesk",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/admin/panel",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/.git/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/.git/HEAD",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/installation/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/server-status",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/management",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/backend",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/config/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/cpanel",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/swagger.json",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/admin",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/manager",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/setup/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/s3/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/.git/config",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/.ds_store",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/drupal/admin",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/config.php",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/docker-compose.yml",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/install/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/administrator",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/admin/login",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/test.php",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/graphql",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/.env.example",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/aws/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/kubernetes/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/Dockerfile",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/swagger-ui",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/kubeconfig",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/jenkins/login",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/wp-config.php",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/debug/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/bucket/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/info.php",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/graphiql",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/.env",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/openapi.json",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/swaggerui",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/jenkins/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/phpinfo.php",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/.svn/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/test/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/settings/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/config.xml",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/debug/default/view",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/.kube/config",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/swagger",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/.aws/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/actuator",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/actuator/beans",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/actuator/info",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/actuator/env",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/actuator/health",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/whitelabel/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/console/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/actuator/mappings",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/security.txt",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/sitemap.xml",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/login",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/.well-known/security.txt",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/logout",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/robots.txt",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/reset-password",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/user",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/account",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/file",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/upload",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/profile",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/register",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/forgot-password",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/users",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/backups",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/static",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/uploads",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/downloads",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/public",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/crossdomain.xml",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/download",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/backup",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/cache",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/temp",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/export",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/assets",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/tmp",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/log",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/logs",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/phpmyadmin",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/files",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/.well-known/",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/error",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/dump",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/adminer",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/phpPgAdmin",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/index.php?page=",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/index.php?path=",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/index.php?file=",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/?redirect=",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/?url=",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/?next=",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/dashboard",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/?callback=",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/portal",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/v2",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/app",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/v1",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/?name={{7*7}}",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/graphql?query={__schema{types{name}}}",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/v3",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/beta",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/alpha",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/demo",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/prod",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/external",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/dev",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/staging",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/secure",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/production",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/private",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/internal",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/health",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/status",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/ping",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/public",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/proxy",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/gateway",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/metrics",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/query",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/webhook",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/search",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/monitor",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/oauth2",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/callback",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/sso",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/connect",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/relay",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/oauth",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/token",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/bridge",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/session",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/contact",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/openid",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/info",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/docs",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/faq",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/about",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/healthcheck",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/sessions",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/help",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/version",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/hello",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/development",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/readyz",
+      "OK"
+    ],
+    [
+      200,
+      3140,
+      "https://mickeyy.in/healthz",
+      "OK"
+    ],
+    [
+      200,
+      3286,
+      "https://mickeyy.in/api",
+      "OK"
+    ]
+  ],
+  "dns_records": {
+    "A": [],
+    "AAAA": [],
+    "MX": [],
+    "NS": [],
+    "TXT": [],
+    "CNAME": []
+  },
+  "logs": [
+    {
+      "time": "23:20:10",
+      "message": "Starting Mickey.AI vulnerability audit for: mickeyy.in",
+      "level": "info"
+    },
+    {
+      "time": "23:20:10",
+      "message": "Target successfully resolved: mickeyy.in \u2192 64.29.17.1",
+      "level": "success"
+    },
+    {
+      "time": "23:20:10",
+      "message": "Phase 1: Querying certificate transparency logs & DNS records in parallel...",
+      "level": "info"
+    },
+    {
+      "time": "23:20:10",
+      "message": "[DNS Brute-force] Verified 35 active subdomains",
+      "level": "success"
+    },
+    {
+      "time": "23:20:11",
+      "message": "[CertSpotter] Found 2 subdomains",
+      "level": "success"
+    },
+    {
+      "time": "23:20:14",
+      "message": "Phase 2: High-speed TCP socket probing on host 64.29.17.1...",
+      "level": "info"
+    },
+    {
+      "time": "23:20:14",
+      "message": "[Port Scan] Open port: 80/tcp (HTTP)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:18",
+      "message": "[Port Scan] Open port: 443/tcp (HTTPS)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:24",
+      "message": "Phase 3: Inspecting cryptographic protocols and HTTP security headers...",
+      "level": "info"
+    },
+    {
+      "time": "23:20:25",
+      "message": "Phase 4: Scanning for common administrative endpoints and configuration exposures...",
+      "level": "info"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/joomla/administrator (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/configuration.php (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/whm (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/.svn/entries (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/wp-admin (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/wp-config.bak (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/admin/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/server-info (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/plesk (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/admin/panel (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/.git/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/.git/HEAD (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/installation/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/server-status (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/management (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/backend (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/config/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/cpanel (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/swagger.json (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/admin (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/manager (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/setup/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/s3/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/.git/config (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/.ds_store (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/drupal/admin (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/config.php (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/docker-compose.yml (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/install/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/administrator (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/admin/login (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/test.php (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/graphql (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/.env.example (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/aws/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/kubernetes/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/Dockerfile (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/swagger-ui (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/kubeconfig (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/jenkins/login (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/wp-config.php (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/debug/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:25",
+      "message": "[Endpoint] [200] https://mickeyy.in/bucket/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/info.php (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/graphiql (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/.env (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/openapi.json (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/swaggerui (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/jenkins/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/phpinfo.php (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/.svn/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/test/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/settings/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/config.xml (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/debug/default/view (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/.kube/config (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/swagger (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/.aws/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/actuator (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/actuator/beans (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/actuator/info (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/actuator/env (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/actuator/health (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/whitelabel/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/console/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/actuator/mappings (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/security.txt (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/sitemap.xml (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/login (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/.well-known/security.txt (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/logout (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/robots.txt (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/reset-password (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/user (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/account (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/file (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/upload (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/profile (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/register (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/forgot-password (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/users (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/backups (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/static (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/uploads (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/downloads (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/public (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/crossdomain.xml (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/download (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/backup (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/cache (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/temp (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/export (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/assets (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/tmp (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/log (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/logs (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/phpmyadmin (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/files (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/.well-known/ (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/error (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/dump (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/adminer (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/phpPgAdmin (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/index.php?page= (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/index.php?path= (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/index.php?file= (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/?redirect= (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/?url= (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/?next= (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/dashboard (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/?callback= (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/portal (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/v2 (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/app (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/v1 (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/?name={{7*7}} (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/graphql?query={__schema{types{name}}} (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/v3 (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/beta (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/alpha (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/demo (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/prod (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/external (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/dev (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/staging (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/secure (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/production (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/private (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/internal (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/health (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/status (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/ping (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/public (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/proxy (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/gateway (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/metrics (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/query (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/webhook (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/search (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/monitor (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/oauth2 (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/callback (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/sso (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/connect (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/relay (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/oauth (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/token (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/bridge (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/session (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/contact (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/openid (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/info (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/docs (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/faq (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/about (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/healthcheck (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/sessions (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/help (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/version (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/hello (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/development (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/readyz (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/healthz (3140 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "[Endpoint] [200] https://mickeyy.in/api (3286 bytes)",
+      "level": "success"
+    },
+    {
+      "time": "23:20:26",
+      "message": "Phase 5: Concurrently testing for injection weaknesses (SQLi, XSS, Command Injection, LFI, SSRF)...",
+      "level": "info"
+    },
+    {
+      "time": "23:20:32",
+      "message": "Phase 6: Analyzing response signatures and framework fingerprints...",
+      "level": "info"
+    },
+    {
+      "time": "23:20:32",
+      "message": "Phase 7: Auditing public cloud storage buckets, DNS posture, and email security...",
+      "level": "info"
+    },
+    {
+      "time": "23:20:33",
+      "message": "Generating Mickey.AI JSON & HTML security audit reports...",
+      "level": "info"
+    }
+  ],
+  "ip": "64.29.17.1",
+  "critical_count": 2,
+  "high_count": 1,
+  "medium_count": 6,
+  "low_count": 3,
+  "info_count": 1,
+  "duration_seconds": 23.28
+}

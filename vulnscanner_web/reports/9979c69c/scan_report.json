@@ -1,0 +1,201 @@
+{
+  "scan_id": "9979c69c",
+  "domain": "example.com",
+  "timestamp": "2026-08-19 22:36:10",
+  "status": "completed",
+  "progress": 100,
+  "current_phase": "Audit Complete",
+  "subdomains": [
+    [
+      "www.example.com",
+      "172.66.147.243"
+    ]
+  ],
+  "open_ports": [
+    [
+      80,
+      "HTTP",
+      ""
+    ],
+    [
+      443,
+      "HTTPS",
+      ""
+    ],
+    [
+      8080,
+      "HTTP-Alt",
+      ""
+    ],
+    [
+      8443,
+      "HTTPS-Alt",
+      ""
+    ]
+  ],
+  "tech_stack": {
+    "Web Server": "Cloudflare",
+    "CDN/Proxy": "Cloudflare"
+  },
+  "findings": [
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_hsts",
+      "detail": "Missing HSTS header \u2014 SSL stripping risk"
+    },
+    {
+      "severity": "HIGH",
+      "type": "Security Header",
+      "id": "missing_csp",
+      "detail": "Missing CSP header \u2014 Cross-Site Scripting (XSS) mitigation absent"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_xcto",
+      "detail": "Missing X-Content-Type-Options \u2014 MIME sniffing enabled"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Security Header",
+      "id": "missing_xfo",
+      "detail": "Missing X-Frame-Options \u2014 Clickjacking possible"
+    },
+    {
+      "severity": "LOW",
+      "type": "Security Header",
+      "id": "missing_referrer",
+      "detail": "Missing Referrer-Policy header"
+    },
+    {
+      "severity": "LOW",
+      "type": "Security Header",
+      "id": "missing_permissions",
+      "detail": "Missing Permissions-Policy header"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "Info Disclosure",
+      "id": "server_header",
+      "detail": "Server header banner exposed: cloudflare"
+    },
+    {
+      "severity": "INFO",
+      "type": "SSL/TLS",
+      "id": "ssl_modern",
+      "detail": "Modern secure TLS version: TLSv1.3"
+    },
+    {
+      "severity": "MEDIUM",
+      "type": "SSL/TLS",
+      "id": "ssl_connection_error",
+      "detail": "SSL inspection error: '<' not supported between instances of 'str' and 'int'"
+    },
+    {
+      "severity": "INFO",
+      "type": "WAF",
+      "id": "waf_headers",
+      "url": "https://example.com",
+      "detail": "WAF signatures present in response headers: Cloudflare"
+    }
+  ],
+  "discovered_paths": [],
+  "dns_records": {
+    "A": [],
+    "AAAA": [],
+    "MX": [],
+    "NS": [],
+    "TXT": [],
+    "CNAME": []
+  },
+  "logs": [
+    {
+      "time": "22:36:10",
+      "message": "Starting Mickey.AI vulnerability audit for: example.com",
+      "level": "info"
+    },
+    {
+      "time": "22:36:10",
+      "message": "Target successfully resolved: example.com \u2192 172.66.147.243",
+      "level": "success"
+    },
+    {
+      "time": "22:36:10",
+      "message": "Phase 1: Querying certificate transparency logs & DNS records in parallel...",
+      "level": "info"
+    },
+    {
+      "time": "22:36:10",
+      "message": "[DNS Brute-force] Verified 1 active subdomains",
+      "level": "success"
+    },
+    {
+      "time": "22:36:11",
+      "message": "[CertSpotter] Found 2 subdomains",
+      "level": "success"
+    },
+    {
+      "time": "22:36:21",
+      "message": "Phase 2: High-speed TCP socket probing on host 172.66.147.243...",
+      "level": "info"
+    },
+    {
+      "time": "22:36:21",
+      "message": "[Port Scan] Open port: 80/tcp (HTTP)",
+      "level": "success"
+    },
+    {
+      "time": "22:36:21",
+      "message": "[Port Scan] Open port: 8080/tcp (HTTP-Alt)",
+      "level": "success"
+    },
+    {
+      "time": "22:36:21",
+      "message": "[Port Scan] Open port: 8443/tcp (HTTPS-Alt)",
+      "level": "success"
+    },
+    {
+      "time": "22:36:21",
+      "message": "[Port Scan] Open port: 443/tcp (HTTPS)",
+      "level": "success"
+    },
+    {
+      "time": "22:36:21",
+      "message": "Phase 3: Inspecting cryptographic protocols and HTTP security headers...",
+      "level": "info"
+    },
+    {
+      "time": "22:36:22",
+      "message": "Phase 4: Scanning for common administrative endpoints and configuration exposures...",
+      "level": "info"
+    },
+    {
+      "time": "22:36:22",
+      "message": "Phase 5: Concurrently testing for injection weaknesses (SQLi, XSS, Path Traversal, Host Injection)...",
+      "level": "info"
+    },
+    {
+      "time": "22:36:23",
+      "message": "Phase 6: Analyzing response signatures and framework fingerprints...",
+      "level": "info"
+    },
+    {
+      "time": "22:36:23",
+      "message": "Phase 7: Auditing public cloud storage buckets and DNS records...",
+      "level": "info"
+    },
+    {
+      "time": "22:36:24",
+      "message": "Generating Mickey.AI JSON & HTML security audit reports...",
+      "level": "info"
+    }
+  ],
+  "ip": "172.66.147.243",
+  "critical_count": 0,
+  "high_count": 1,
+  "medium_count": 5,
+  "low_count": 2,
+  "info_count": 2,
+  "duration_seconds": 13.73
+}
